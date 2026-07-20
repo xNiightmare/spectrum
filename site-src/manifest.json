@@ -1,0 +1,147 @@
+{
+  "generatedAt": "2026-07-20T19:21:05.584Z",
+  "pages": {
+    "arquitectonica.html": {
+      "originalSha256": "a26ff4d5039413b2598a562d9607c36bd6bcd3d437c9cd2f38ef43d8ef217a6d",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "aviso.html": {
+      "originalSha256": "090a6ce2bb7b3fb1bd5a824167419e2cb6acf90cef1e2a7f8668ccbebaa96cd3",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "cabinas.html": {
+      "originalSha256": "c4505eb7d9d5eb5bd9b6cfe470f813dc658778bd495f7ff55de9433ce77df4c8",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/cabins.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "capacitacion.html": {
+      "originalSha256": "4b96a58dffe1c58f4f540dcc4538739aebe752a8d8c1619aec9a45422629077c",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "cirrus.html": {
+      "originalSha256": "056cc4ce054014ebea76696b96a8688d3ede94cd2ddfb4cdc49eec94705602b2",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "contact.html": {
+      "originalSha256": "ce0301ec1ca25d7d0a9f77c974f6815a75ebd5cbebd7e37fe9ebcc14adcb660d",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/contact.html"
+      }
+    },
+    "control.html": {
+      "originalSha256": "76992ed9632ce97428292116c5f6e09aa146ea1073885e03e0b525fd974d48ed",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "cortinas.html": {
+      "originalSha256": "b928c630c491f42f8b15dec392fcfbca3306c3a7f70bfd42bd753c6bdf2fc57c",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "ensayos.html": {
+      "originalSha256": "ddc78e773a888fd7699354293c6ed8239e5dae4efb49ffcd4a52ebe460ef707b",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/compliance.html",
+        "scripts": "partials/scripts/core.html"
+      }
+    },
+    "historia.html": {
+      "originalSha256": "ef8a8018bf481bd8f47816e656e7d545ad7ca01cbadc72fa1c7fde91a0fa2ff1",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "index.html": {
+      "originalSha256": "bad55e6bc1f66d2ce9068868e769b3891b1144ea089e5f7330d95bc481131d56",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/compliance.html",
+        "scripts": "partials/scripts/core.html"
+      }
+    },
+    "laboratorio.html": {
+      "originalSha256": "20433b103a3c9542e05984b60e84edea11eb131a4e7424b0a400de0e5c14af5e",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "modelacion.html": {
+      "originalSha256": "a61c9b041f43072612d84322f9adcfd9b3bdf4d5f68e4a84066c2aa5eb227f38",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "protectores.html": {
+      "originalSha256": "fb1513e7aedf751c7ddfc5f190877e7f43fabcde43328aa8774a627e7332bdf6",
+      "partials": {
+        "header": "partials/headers/main.html"
+      }
+    },
+    "pruebas.html": {
+      "originalSha256": "69250ab95ae09ff3405a076723dd135d4f2f83f3e7f661733175d3e1affb6a59",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "puertas.html": {
+      "originalSha256": "c8759d2f92bd1ca303fdf961185d8c4ebf474316051396cc6d3d6f4d429c574a",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    },
+    "simposio2025.html": {
+      "originalSha256": "973e871f42c64c03485579998dd54921f1370ba75de8c31630b6c9cfa7622723",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/compliance.html",
+        "scripts": "partials/scripts/core.html"
+      }
+    },
+    "sound.html": {
+      "originalSha256": "bdf692c765fe5edb64687f737adecde26f42c12c9fee1cfb43567b05b7a565c9",
+      "partials": {
+        "header": "partials/headers/main.html",
+        "footer": "partials/footers/minimal.html",
+        "scripts": "partials/scripts/default.html"
+      }
+    }
+  }
+}

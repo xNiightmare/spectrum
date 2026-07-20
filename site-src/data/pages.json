@@ -1,0 +1,92 @@
+{
+  "arquitectonica.html": {
+    "title": "Acústica arquitectónica | Acústica Spectrum",
+    "description": "Diseño y evaluación acústica para auditorios, estudios, oficinas, recintos educativos y espacios especializados.",
+    "canonical": "https://acusticaspectrum.com/arquitectonica.html"
+  },
+  "aviso.html": {
+    "title": "Aviso de privacidad | Acústica Spectrum",
+    "description": "Consulta el aviso de privacidad y el tratamiento de datos personales de Ingeniería Acústica Spectrum.",
+    "canonical": "https://acusticaspectrum.com/aviso.html"
+  },
+  "cabinas.html": {
+    "title": "Cabinas acústicas | Acústica Spectrum",
+    "description": "Cabinas acústicas diseñadas para aislamiento, control de ruido, audiometría y aplicaciones industriales especializadas.",
+    "canonical": "https://acusticaspectrum.com/cabinas.html"
+  },
+  "capacitacion.html": {
+    "title": "Capacitación en acústica | Acústica Spectrum",
+    "description": "Cursos y capacitación técnica en ruido, vibraciones, medición, evaluación y control acústico.",
+    "canonical": "https://acusticaspectrum.com/capacitacion.html"
+  },
+  "cirrus.html": {
+    "title": "Instrumentos Cirrus Research | Acústica Spectrum",
+    "description": "Instrumentos Cirrus Research para medición profesional de ruido ocupacional, ambiental y acústica aplicada.",
+    "canonical": "https://acusticaspectrum.com/cirrus.html"
+  },
+  "contact.html": {
+    "title": "Contacto | Acústica Spectrum",
+    "description": "Contacta a Ingeniería Acústica Spectrum para solicitar información sobre servicios, productos, mediciones y ensayos.",
+    "canonical": "https://acusticaspectrum.com/contact.html"
+  },
+  "control.html": {
+    "title": "Control de ruido y vibraciones | Acústica Spectrum",
+    "description": "Soluciones de ingeniería para diagnóstico, reducción y control de ruido y vibraciones en instalaciones y procesos.",
+    "canonical": "https://acusticaspectrum.com/control.html"
+  },
+  "cortinas.html": {
+    "title": "Cortinas acústicas | Acústica Spectrum",
+    "description": "Cortinas acústicas y barreras flexibles para reducir transmisión sonora y controlar ruido industrial.",
+    "canonical": "https://acusticaspectrum.com/cortinas.html"
+  },
+  "ensayos.html": {
+    "title": "Ensayos de aptitud | Acústica Spectrum",
+    "description": "Programas de ensayos de aptitud para laboratorios de acústica, ruido y vibraciones con experiencia acreditada.",
+    "canonical": "https://acusticaspectrum.com/ensayos.html"
+  },
+  "historia.html": {
+    "title": "Historia | Acústica Spectrum",
+    "description": "Conoce la trayectoria, experiencia y desarrollo de Ingeniería Acústica Spectrum desde su fundación.",
+    "canonical": "https://acusticaspectrum.com/historia.html"
+  },
+  "index.html": {
+    "title": "Ingeniería acústica, ruido y vibraciones | Acústica Spectrum",
+    "description": "Servicios, laboratorio, productos y soluciones de ingeniería acústica para medición y control de ruido y vibraciones.",
+    "canonical": "https://acusticaspectrum.com/"
+  },
+  "laboratorio.html": {
+    "title": "Laboratorio de acústica | Acústica Spectrum",
+    "description": "Laboratorio especializado en mediciones y pruebas de acústica, ruido, aislamiento y desempeño de materiales.",
+    "canonical": "https://acusticaspectrum.com/laboratorio.html"
+  },
+  "modelacion.html": {
+    "title": "Modelación acústica | Acústica Spectrum",
+    "description": "Simulación y modelación acústica para predecir propagación sonora, evaluar escenarios y diseñar soluciones de control.",
+    "canonical": "https://acusticaspectrum.com/modelacion.html"
+  },
+  "protectores.html": {
+    "title": "Protectores auditivos | Acústica Spectrum",
+    "description": "Protectores auditivos y soluciones para reducir la exposición al ruido y cuidar la audición en ambientes laborales.",
+    "canonical": "https://acusticaspectrum.com/protectores.html"
+  },
+  "pruebas.html": {
+    "title": "Pruebas y mediciones acústicas | Acústica Spectrum",
+    "description": "Pruebas y mediciones de ruido, aislamiento, absorción, reverberación y desempeño acústico de espacios y materiales.",
+    "canonical": "https://acusticaspectrum.com/pruebas.html"
+  },
+  "puertas.html": {
+    "title": "Puertas acústicas | Acústica Spectrum",
+    "description": "Puertas acústicas para proyectos que requieren aislamiento sonoro, control de ruido y soluciones constructivas especializadas.",
+    "canonical": "https://acusticaspectrum.com/puertas.html"
+  },
+  "simposio2025.html": {
+    "title": "Simposio Nacional de Ruido 2025 | Acústica Spectrum",
+    "description": "Información del Simposio Nacional de Ruido 2025 organizado con participación de especialistas del sector acústico.",
+    "canonical": "https://acusticaspectrum.com/simposio2025.html"
+  },
+  "sound.html": {
+    "title": "Software SoundPLAN | Acústica Spectrum",
+    "description": "Software SoundPLAN para predicción, análisis y elaboración de mapas de ruido ambiental, industrial y urbano.",
+    "canonical": "https://acusticaspectrum.com/sound.html"
+  }
+}

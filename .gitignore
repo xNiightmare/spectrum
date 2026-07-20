@@ -1,0 +1,6 @@
+.DS_Store
+.vscode/sftp.json
+.build/
+node_modules/
+reports/
+source-assets/

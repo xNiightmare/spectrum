@@ -1,0 +1,32 @@
+{
+  "name": "acustica-spectrum-site",
+  "private": true,
+  "scripts": {
+    "site:extract": "node tools/extract-templates.js",
+    "site:build": "node tools/build-site.js",
+    "site:check": "node tools/build-site.js --check",
+    "site:baseline": "node tools/build-site.js --baseline",
+    "site:audit": "node tools/audit-site.js",
+    "assets:audit": "node tools/audit-assets.js",
+    "security:audit": "node tools/audit-secrets.js",
+    "php:lint": "node tools/lint-php.js",
+    "assets:clean": "node tools/remove-unused-assets.js",
+    "assets:clean:write": "node tools/remove-unused-assets.js --write",
+    "site:publish-local": "node tools/build-site.js --write-root",
+    "assets:dedupe": "node tools/consolidate-assets.js",
+    "assets:dedupe:write": "node tools/consolidate-assets.js --write",
+    "frontend:clean": "node tools/clean-frontend-assets.js",
+    "frontend:clean:write": "node tools/clean-frontend-assets.js --write",
+    "template:prune": "node tools/prune-template-code.js",
+    "template:prune:write": "node tools/prune-template-code.js --write",
+    "responsive:prune": "node tools/prune-responsive-legacy.js",
+    "responsive:prune:write": "node tools/prune-responsive-legacy.js --write",
+    "functional:clean": "node tools/clean-functional-html.js",
+    "functional:clean:write": "node tools/clean-functional-html.js --write",
+    "accessibility:prepare": "node tools/prepare-accessibility-seo.js",
+    "accessibility:prepare:write": "node tools/prepare-accessibility-seo.js --write"
+  },
+  "devDependencies": {
+    "php-parser": "^3.7.0"
+  }
+}

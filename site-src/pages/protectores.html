@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.canonical }}">
+<!-- Stylesheets -->
+<link href="css/bootstrap.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link href="css/responsive.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Color Switcher Mockup --><!-- Color Themes -->
+<link href="css/color-themes/default-theme.css" rel="stylesheet">
+<link rel="shortcut icon" href="images/fav.png" type="image/x-icon">
+<link rel="icon" href="images/fav.png" type="image/x-icon">
+<!-- Responsive -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 20px;
+    }
+    .promo {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin: auto;
+        text-align: center;
+    }
+    h2 {
+        color: #004080;
+    }
+    p {
+        color: #333;
+    }
+</style>
+</head>
+
+<body class="hidden-bar-wrapper">
+
+	{{> partials/widgets/whatsapp.html}}
+
+<div class="page-wrapper">
+ 	
+    <!-- Preloader -->
+    <div class="preloader"></div>
+ 	
+ 	<!-- Main Header-->
+    {{> partials/headers/main.html}}
+    <!-- End Main Header -->
+
+	{{> partials/widgets/contact-sidebar.html}}
+
+<!--Page Title-->
+   <section class="page-title">
+        <div class="pattern-layer-one" style="background-image: url(images/protectores/bannerprotectores.jpg"></div>
+        <div class="auto-container">
+            <h2 style="color:Black;">Protectores Auditivos</h2>
+            <ul class="page-breadcrumb">
+                <li><a href="index.html" style="color:Black;">Inicio</a></li>
+                <li style="color:Black;">Protectores Auditivos</li>
+            </ul>
+        </div>
+    </section>
+    <!--End Page Title-->
+
+    <br />
+    <div class="promo">
+        <h2>Protege tu audición con la máxima confianza</h2>
+        <p>
+            Nuestros protectores auditivos están diseñados para ofrecer una atenuación de ruido confiable y certificada, 
+            asegurando la mejor protección en entornos laborales exigentes. Respaldados por más de 30 años de experiencia en 
+            acústica y pruebas metrológicas, cumplimos con los estándares de la <strong>NOM-011-STPS-2001</strong> y garantizamos 
+            un rendimiento óptimo en la reducción de ruido. No dejes tu seguridad al azar, elige protección con certeza metrológica 
+            y avalada por expertos.
+        </p>
+    </div>
+	
+    <center><h2>Acerca del servicio de protectores auditivos</h2></center>
+	<br/>
+	<!--Pemex Carrousel INICIO  PEMEX-->
+	<div class="col-10; center;">
+		<div id="myCarousel2" class="carousel slide" data-ride="carousel">
+			<!-- Indicators -->
+			<ol class="carousel-indicators">
+				<li data-target="#myCarousel2" data-slide-to="0" class="active"></li>
+				<li data-target="#myCarousel2" data-slide-to="1"></li>
+				<li data-target="#myCarousel2" data-slide-to="2"></li>
+				<li data-target="#myCarousel2" data-slide-to="3"></li>
+				<li data-target="#myCarousel2" data-slide-to="4"></li>
+				<li data-target="#myCarousel2" data-slide-to="5"></li>
+			</ol>
+
+			<!-- Wrapper for slides -->
+			<div class="carousel-inner">
+				<div class="item active">
+					<div class="d-flex justify-content-center">
+						<img src="images/protectores/PPROTECTORES AUD_IAS0325_page-0001.jpg" alt="Slider 1" width="900px" height="750px">
+					</div>
+				</div>
+
+				<div class="item">
+					<div class="d-flex justify-content-center">
+						<img src="images/protectores/PPROTECTORES AUD_IAS0325_page-0002.jpg" alt="Slider 2" width="900px" height="750px">
+					</div>
+				</div>
+
+				<div class="item">
+					<div class="d-flex justify-content-center">
+						<img src="images/protectores/PPROTECTORES AUD_IAS0325_page-0003.jpg" alt="Slider 3" width="900px" height="750px">
+					</div>
+				</div>
+
+				<div class="item">
+					<div class="d-flex justify-content-center">
+						<img src="images/protectores/PPROTECTORES AUD_IAS0325_page-0004.jpg" alt="Slider 4" width="900px" height="750px">
+					</div>
+				</div>
+
+				<div class="item">
+					<div class="d-flex justify-content-center">
+						<img src="images/protectores/PPROTECTORES AUD_IAS0325_page-0005.jpg" alt="Slider 5" width="900px" height="750px">
+					</div>
+				</div>
+
+				<div class="item">
+					<div class="d-flex justify-content-center">
+						<img src="images/protectores/PPROTECTORES AUD_IAS0325_page-0006.jpg" alt="Slider 6" width="900px" height="750px">
+					</div>
+				</div>
+
+				
+			</div>
+
+			<!-- Left and right controls -->
+			<a class="left carousel-control" href="#myCarousel2" data-slide="prev">
+				<span class="glyphicon glyphicon-chevron-left"></span>
+				<span class="sr-only">Anterior</span>
+			</a>
+			<a class="right carousel-control" href="#myCarousel2" data-slide="next">
+				<span class="glyphicon glyphicon-chevron-right"></span>
+				<span class="sr-only">Siguiente</span>
+			</a>
+		</div>
+	</div>
+	<!--Pemex Carrousel FINAL  PEMEX-->
+
+<!--Scroll to top-->
+<div class="scroll-to-top scroll-to-target" data-target="html"><span class="fa fa-arrow-up"></span></div>
+
+{{> partials/scripts/base-start.html}}
+{{> partials/scripts/base-end.html}}
+</body>
+</html>

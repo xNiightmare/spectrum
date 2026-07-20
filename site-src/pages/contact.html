@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.canonical }}">
+<!-- Stylesheets -->
+<link href="css/bootstrap.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<link href="css/responsive.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Color Switcher Mockup -->
+<!-- Color Themes -->
+<link href="css/color-themes/default-theme.css" rel="stylesheet">
+
+<link rel="shortcut icon" href="images/fav.png" type="image/x-icon">
+<link rel="icon" href="images/fav.png" type="image/x-icon">
+
+<!-- Responsive -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="hidden-bar-wrapper">
+
+	{{> partials/widgets/whatsapp.html}}
+
+<div class="page-wrapper">
+ 	
+    <!-- Preloader -->
+    <div class="preloader"></div>
+ 	
+ 	<!-- Main Header-->
+    {{> partials/headers/main.html}}
+    <!-- End Main Header -->
+
+	{{> partials/widgets/contact-sidebar.html}}
+
+<!--Page Title-->
+<section class="page-title">
+	<div class="pattern-layer-one" style="background-image: url(images/background/pattern-16.png)"></div>
+	<div class="auto-container">
+		<h2>Contácto</h2>
+		<ul class="page-breadcrumb">
+			<li><a href="index.html">Inicio</a></li>
+			<li>Contácto</li>
+		</ul>
+	</div>
+</section>
+<!--End Page Title-->
+	
+	<!-- Contact Info Section -->
+	<section class="contact-info-section">
+		<div class="auto-container">
+          								<center><a href="contacto/contact.php" class="theme-btn btn-style-three"><span class="txt">Contactanos Aqui</span></a></center>
+
+			<!-- Sec Title -->
+			<div class="title-box">
+				<div class="title"></div>
+				<h2>En Ingeniería Acústica Spectrum ofrecemos el mejor servicio y le ayudamos con cualquier duda que pueda tener</h2>
+				<div class="text"></a></div>
+			</div>
+			
+			<div class="row clearfix">
+			
+				<!-- Info Column -->
+				<div class="info-column col-lg-4 col-md-6 col-sm-12">
+					<div class="inner-column">
+						<div class="content">
+							<div class="icon-box"><span class="flaticon-pin"></span></div>
+							<ul>
+								<li><strong>Dirección</strong></li>
+								<li>Apaseo El Alto 66, San Bartolo Atepehuacan, Gustavo A. Madero, 07730 Ciudad de México, CDMX</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Info Column -->
+				<div class="info-column col-lg-4 col-md-6 col-sm-12">
+					<div class="inner-column">
+						<div class="content">
+							<div class="icon-box"><span class="flaticon-phone-call"></span></div>
+							<ul>
+								<li><strong>Teléfono</strong></li>
+								<li>(+52) 55 1737 7681</li>
+								<li>(+52) 55 5567 0878 </li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Info Column -->
+				<div class="info-column col-lg-4 col-md-6 col-sm-12">
+					<div class="inner-column">
+						<div class="content">
+							<div class="icon-box"><span class="flaticon-email-1"></span></div>
+							<ul>
+								<li><strong>E-Mail</strong></li>
+								<li>acusticaspectrum@prodigy.net.mx</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+	</section>
+	<!-- End Contact Info Section -->
+	
+	<!-- Map Section -->
+	<section class="contact-map-section">
+		<div class="auto-container">
+			<!-- Map Boxed -->
+			<div class="map-boxed">
+				<!--Map Outer-->
+				<div class="map-outer">
+					<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15044.813486748288!2d-99.14124089780461!3d19.48988420343852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f9adc89b8c97%3A0x6599f8e160deafe!2sApaseo%20El%20Alto%2066%2C%20San%20Bartolo%20Atepehuacan%2C%20Gustavo%20A.%20Madero%2C%2007730%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses!2smx!4v1618984397082!5m2!1ses!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- End Map Section -->
+	
+	<!-- Contact Map Section -->
+	<section class="contact-map-section">
+		<div class="auto-container">
+			<!-- Sec Title -->
+			<div class="sec-title">
+				<div class="clearfix">
+					<div class="pull-left">
+						<div class="title"></div>
+						<h2>Mensaje</h2>
+					</div>
+					<div class="pull-right">
+						<div class="text"></div>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Contact Form -->
+			<div class="contact-form">
+					
+				<!-- Contact Form -->                        
+                               
+                            </button>
+								<a href="contacto/contact.php" class="theme-btn btn-style-three"><span class="txt">Contactanos Aqui</span></a>
+
+                        </div>
+              
+                    </form>
+          
+  
+  
+			</div>
+			<!-- End Contact Form -->
+			
+		</div>
+	</section>
+	<!-- End Contact Map Section -->
+	
+	<!-- Main Footer -->
+    {{> partials/footers/minimal.html}}
+</div>
+<!--End pagewrapper-->
+
+<!--Scroll to top-->
+<div class="scroll-to-top scroll-to-target" data-target="html"><span class="fa fa-arrow-up"></span></div>
+
+{{> partials/scripts/base-start.html}}
+{{> partials/scripts/base-end.html}}
+
+</body>
+</html>
