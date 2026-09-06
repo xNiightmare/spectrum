@@ -29,6 +29,12 @@ foreach ($relative in $uploads) {
     $backup = Join-Path $backupRoot $relative
     New-Item -ItemType Directory -Path (Split-Path $backup -Parent) -Force | Out-Null
     $code = Transfer $relative $backup $false
+    # FTP code 9 is expected only for a newly introduced directory absent from the previous revision.
+    if ($code -eq 9) {
+        $parent = (Split-Path $relative -Parent).Replace('\','/')
+        $previousFiles = @(& git -C $projectRoot ls-tree -r --name-only ($revisionId + '^') -- ($parent + '/'))
+        if ($parent -and $previousFiles.Count -eq 0) { $code = 78 }
+    }
     if ($code -ne 0 -and $code -ne 78) { throw "Backup failed: $relative" }
     if ($code -eq 78 -and (Test-Path -LiteralPath $backup)) { Remove-Item -LiteralPath $backup }
     Write-Output "Backed up: $relative"
