@@ -1,29 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<title>{{ page.title }}</title>
-<meta name="description" content="{{ page.description }}">
-<link rel="canonical" href="{{ page.canonical }}">
-<!-- Stylesheets -->
-<link href="css/bootstrap.css" rel="stylesheet">
-<link href="css/style.css" rel="stylesheet">
-<link href="css/responsive.css" rel="stylesheet">
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;600;700;800;900&display=swap" rel="stylesheet">
-
-<!-- Color Switcher Mockup -->
-<!-- Color Themes -->
-<link href="css/color-themes/default-theme.css" rel="stylesheet">
-
-<link rel="shortcut icon" href="images/fav.png" type="image/x-icon">
-<link rel="icon" href="images/fav.png" type="image/x-icon">
-
-<!-- Responsive -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{> partials/head.html}}
 </head>
 
-<body class="hidden-bar-wrapper">
+<body class="premium-service">
 
 	{{> partials/widgets/whatsapp.html}}
 
@@ -36,20 +17,9 @@
 {{> partials/headers/main.html}}
     <!-- End Main Header -->
 
-	{{> partials/widgets/contact-sidebar.html}}
+	{{> partials/premium-service-hero.html}}
 
-<!--Page Title-->
-   <section class="page-title">
-       <div class="pattern-layer-one" style="background-image: url(images/background/pattern-16.png)"></div>
-       <div class="auto-container">
-           <h2>Cortinas Acústicas</h2>
-           <ul class="page-breadcrumb">
-               <li><a href="index.html">Inicio</a></li>
-               <li>Cortinas Acústicas</li>
-           </ul>
-       </div>
-   </section>
-   <!--End Page Title-->
+
  
    <!--Sidebar Page Container-->
    <div class="sidebar-page-container">
@@ -320,7 +290,8 @@
 
 
 <!-- Main Footer -->
-{{> partials/footers/minimal.html}}
+{{> partials/premium-invitation.html}}
+{{> partials/footers/main.html}}
 </div>
 <!--End pagewrapper-->
 

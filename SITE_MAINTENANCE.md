@@ -1,5 +1,25 @@
 # Mantenimiento de Acústica Spectrum
 
+## Rediseño de septiembre de 2026
+
+La portada incluye un catálogo con búsqueda y filtro. El encabezado, los metadatos
+y el pie de las 18 páginas se editan en `site-src/partials/`. Los tres pies anteriores
+se consolidaron en `footers/main.html`. La página de contacto tiene una sola entrada
+al formulario PHP existente. El PDF de privacidad conserva su visor grande.
+
+Los estilos nuevos están en `css/spectrum.css` y las interacciones en
+`js/spectrum.js`. La portada ya no carga los carruseles, jQuery ni paralaje.
+Las páginas técnicas conservan las dependencias que requieren sus galerías.
+
+La limpieza retiró 35 recursos (15 duplicados exactos), aproximadamente 1.25 MiB.
+Sus respaldos están en `source-assets/restructure-backup/` y el detalle en
+`reports/restructure-cleanup.json`. No eliminar recursos basándose únicamente en
+su nombre. `assets:audit` ahora incluye el HTML publicado incluso sin `.build`.
+
+`tools/publish-redesign.ps1` respalda antes de publicar y verifica las 18 páginas.
+Solo retira recursos remotos cuyo hash coincide con la copia retirada localmente.
+Los HTML de la raíz son salida necesaria del hosting, no fuentes duplicadas a editar.
+
 ## Seguridad
 
 La sincronización automática está desactivada. Guardar un archivo local no
@@ -104,3 +124,15 @@ y `tools/` están excluidos de la subida SFTP.
   carrusel de clientes conservan `alt=""` porque funcionan como decoración.
 - Los controles para abrir y cerrar el panel lateral y el menú móvil usan
   botones semánticos con etiquetas accesibles.
+
+## Publicación de la portada industrial
+
+La portada añade `css/premium.css` y `css/liquid.css`; conserva fotografías y
+recursos originales. El lenguaje usa el tratamiento de usted. WhatsApp emplea
+un SVG centrado y contacto recupera el iframe de Google Maps original.
+
+`tools/publish-redesign.ps1 -Revision HEAD` publica los archivos públicos añadidos
+o modificados en el commit indicado. Respalda todo antes de subir, publica recursos
+antes del HTML, compara los hashes mediante descarga y verifica las páginas por
+HTTPS. No elimina archivos remotos. Las credenciales, respaldos y reportes siguen
+excluidos de Git y de la publicación.

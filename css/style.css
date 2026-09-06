@@ -2473,6 +2473,57 @@ img{
 	margin-bottom:40px;
 }
 
+.privacy-notice-visual{
+	position:relative;
+	display:grid;
+	grid-template-columns:minmax(240px, 0.65fr) minmax(360px, 1.35fr);
+	gap:30px;
+	align-items:center;
+	padding:34px;
+	margin-bottom:45px;
+	background:#f7f9fc;
+	border:1px solid #e5eaf1;
+	border-radius:8px;
+}
+
+.privacy-notice-copy h3{
+	color:#222222;
+	font-size:28px;
+	line-height:1.3em;
+	font-weight:700;
+	margin-bottom:14px;
+}
+
+.privacy-notice-copy p{
+	color:#555555;
+	font-size:16px;
+	line-height:1.7em;
+	margin-bottom:24px;
+}
+
+.privacy-notice-document{
+	display:block;
+	padding:12px;
+	background:#ffffff;
+	border:1px solid #dce3ec;
+	border-radius:6px;
+	box-shadow:0px 16px 35px rgba(0, 0, 0, 0.08);
+}
+
+.privacy-notice-document object{
+	display:block;
+	width:100%;
+	height:760px;
+	border:0;
+}
+
+.privacy-notice-document p{
+	color:#555555;
+	font-size:15px;
+	line-height:1.7em;
+	margin:0;
+}
+
 .about-section .content-column .blocks-outer{
 	position:relative;
 	margin-bottom:50px;

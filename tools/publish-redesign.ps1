@@ -1,0 +1,63 @@
+param([string]$Revision = 'HEAD')
+$ErrorActionPreference = 'Stop'
+$projectRoot = Split-Path $PSScriptRoot -Parent
+$settings = Get-Content (Join-Path $projectRoot '.vscode/sftp.json') -Raw | ConvertFrom-Json
+if ($settings.protocol -ne 'ftp') { throw 'Expected configured FTP host.' }
+$remoteDirectory = $settings.remotePath.TrimEnd('/')
+if ($remoteDirectory -ne '/www.acusticaspectrum.com/web/content') { throw 'Unexpected remote directory.' }
+$revisionId = (& git -C $projectRoot rev-parse --verify $Revision).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'Invalid revision.' }
+$changes = @(& git -C $projectRoot -c core.quotepath=false diff-tree --no-commit-id --name-only -r --diff-filter=ACM $revisionId)
+$uploads = @($changes | Where-Object { $_ -match '^(css/|js/|fonts/|images/|contacto/|ensayo/contacto/|[^/]+\.html$)' -and (Test-Path -LiteralPath (Join-Path $projectRoot $_) -PathType Leaf) } | Sort-Object @{Expression={if ($_ -eq 'index.html') {2} elseif ($_ -match '\.html$') {1} else {0}}}, @{Expression={$_}})
+if ($uploads.Count -eq 0) { throw 'No public changes in revision.' }
+$backupRoot = Join-Path $projectRoot ('source-assets/remote-backups/release-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
+function Escape-Curl([string]$value) { return $value.Replace('\', '\\').Replace('"', '\"') }
+$auth = 'user = "' + (Escape-Curl ($settings.username + ':' + $settings.password)) + '"'
+function Remote-Url([string]$relative) {
+    if ($relative.Contains('..') -or $relative.StartsWith('/')) { throw 'Unsafe path.' }
+    return 'ftp://' + $settings.host + '/%2F' + $remoteDirectory.TrimStart('/') + '/' + (($relative.Split('/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/')
+}
+function Transfer([string]$relative, [string]$local, [bool]$upload) {
+    $options = @('--config', '-', '--silent', '--show-error', '--connect-timeout', '20', '--max-time', '90', '--url', (Remote-Url $relative))
+    if ($upload) { $options += @('--ftp-create-dirs', '--upload-file', $local) } else { $options += @('--output', $local) }
+    $auth | & curl.exe @options
+    return $LASTEXITCODE
+}
+# Back up the entire release before changing the first remote file.
+foreach ($relative in $uploads) {
+    $backup = Join-Path $backupRoot $relative
+    New-Item -ItemType Directory -Path (Split-Path $backup -Parent) -Force | Out-Null
+    $code = Transfer $relative $backup $false
+    if ($code -ne 0 -and $code -ne 78) { throw "Backup failed: $relative" }
+    if ($code -eq 78 -and (Test-Path -LiteralPath $backup)) { Remove-Item -LiteralPath $backup }
+    Write-Output "Backed up: $relative"
+}
+$completed = @()
+try {
+    foreach ($relative in $uploads) {
+        $completed += $relative
+        if ((Transfer $relative (Join-Path $projectRoot $relative) $true) -ne 0) { throw "Upload failed: $relative" }
+        $verificationFile = Join-Path $backupRoot 'verification.tmp'
+        if ((Transfer $relative $verificationFile $false) -ne 0) { throw "Readback failed: $relative" }
+        if ((Get-FileHash -LiteralPath $verificationFile).Hash -ne (Get-FileHash -LiteralPath (Join-Path $projectRoot $relative)).Hash) { throw "Hash mismatch: $relative" }
+        Write-Output "Published and verified: $relative"
+    }
+    foreach ($relative in @('index.html','contact.html','laboratorio.html')) {
+        $response = Invoke-WebRequest ('https://www.acusticaspectrum.com/' + $relative + '?release=' + $revisionId) -TimeoutSec 30
+        if ($response.StatusCode -ne 200 -or !$response.Content.Contains('spectrum.css?v=20260906f1')) { throw "HTTP verification failed: $relative" }
+        if ($relative -eq 'contact.html' -and !$response.Content.Contains('maps/embed?pb=')) { throw 'Map missing remotely.' }
+        if ($relative -eq 'index.html' -and !$response.Content.Contains('industrial-home')) { throw 'New home missing remotely.' }
+    }
+} catch {
+    $failure = $_
+    foreach ($relative in $completed) {
+        $backup = Join-Path $backupRoot $relative
+        if (Test-Path -LiteralPath $backup) {
+            if ((Transfer $relative $backup $true) -ne 0) { Write-Warning "Rollback failed: $relative" }
+        }
+    }
+    throw $failure
+}
+@{ revision=$revisionId; uploaded=$completed; backup=$backupRoot; verified=$true } | ConvertTo-Json -Depth 3 | Set-Content (Join-Path $projectRoot 'reports/redesign-deployment.json')
+Write-Output "Release verified: $($completed.Count) files. Backup: $backupRoot"

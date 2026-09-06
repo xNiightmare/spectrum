@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-06T00:00:00Z",
+  "title": "Design System: Spectrum Web",
+  "extensions": {
+    "shadows": [
+      {"name":"home-glass-header","value":"inset 0 1px 0 #ffffffd9,inset 1px 0 0 #ffffff80,0 16px 42px #10233020","purpose":"Floating homepage header."},
+      {"name":"home-glass-button","value":"inset 0 1px 0 #ffffffb3,inset 1px 0 0 #ffffff50,0 10px 30px #07131c30","purpose":"Glass actions over dark photographs."}
+    ],
+    "motion": [{"name":"glass-sheen","value":"transform .7s ease","purpose":"Hover light sweep; disabled with reduced motion."}],
+    "breakpoints": [
+      {"name":"small-phone","value":"370px"},
+      {"name":"shared-stack","value":"600px"},
+      {"name":"home-stack","value":"700px"},
+      {"name":"navigation-catalog","value":"900px"},
+      {"name":"home-tablet","value":"1000px"},
+      {"name":"wide-hero","value":"1600px"}
+    ]
+  }
+}

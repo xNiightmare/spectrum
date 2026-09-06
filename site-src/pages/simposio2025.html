@@ -1,29 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<title>{{ page.title }}</title>
-<meta name="description" content="{{ page.description }}">
-<link rel="canonical" href="{{ page.canonical }}">
-<!-- Stylesheets -->
-<link href="css/bootstrap.css" rel="stylesheet">
-<link href="css/style.css" rel="stylesheet">
-<link href="css/responsive.css" rel="stylesheet">
+{{> partials/head.html}}
 <link href="css/calendar.css" rel="stylesheet">
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;600;700;800;900&display=swap" rel="stylesheet">
-
-<!-- Color Switcher Mockup -->
-<!-- Color Themes -->
-<link href="css/color-themes/default-theme.css" rel="stylesheet">
-
-<link rel="shortcut icon" href="images/fav.png" type="image/x-icon">
-<link rel="icon" href="images/fav.png" type="image/x-icon">
-
-<!-- Responsive -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta charset="UTF-8">
 </head>
 
 <body class="hidden-bar-wrapper">
@@ -318,7 +297,7 @@
 
 
 	<!-- Main Footer -->
-	{{> partials/footers/compliance.html}}
+	{{> partials/footers/main.html}}
 
 
 </div>

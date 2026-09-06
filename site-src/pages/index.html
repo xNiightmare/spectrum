@@ -1,546 +1,79 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<title>{{ page.title }}</title>
-<meta name="description" content="{{ page.description }}">
-<link rel="canonical" href="{{ page.canonical }}">
-<!-- Stylesheets -->
-<link href="css/bootstrap.css" rel="stylesheet">
-<link href="css/style.css" rel="stylesheet">
-<link href="css/responsive.css" rel="stylesheet">
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;600;700;800;900&display=swap" rel="stylesheet">
-
-<!-- Color Switcher Mockup -->
-<!-- Color Themes -->
-<link href="css/color-themes/default-theme.css" rel="stylesheet">
-
-<link rel="shortcut icon" href="images/fav.png" type="image/x-icon">
-<link rel="icon" href="images/fav.png" type="image/x-icon">
-
-<!-- Responsive -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{> partials/head.html}}
+<link href="css/liquid.css?v=20260906" rel="stylesheet">
 </head>
-
-<body class="hidden-bar-wrapper">
-
-	{{> partials/widgets/whatsapp.html}}
-
-<div class="page-wrapper">
- 	
-    <!-- Preloader -->
-    <div class="preloader"></div>
- 	
- 	<!-- Main Header-->
-    {{> partials/headers/main.html}}
-    <!-- End Main Header -->
-
-	{{> partials/widgets/contact-sidebar.html}}
-
-<!-- Banner Section -->
-    <section class="banner-section">
-		<div class="main-slider-carousel owl-carousel owl-theme">
-            
-          	<!--Slider 1-->
-            <div class="slide" style="background-image: url(images/main-slider/image-01.jpg)">
-				<div class="patern-layer-one" style="background-image: url(images/main-slider/pattern-1.png)"></div>
-				<div class="patern-layer-two" style="background-image: url(images/main-slider/pattern-2.png)"></div>
-				<div class="auto-container">
-					
-					<!-- Content Column -->
-					<div class="content-column">
-						<div class="inner-column">
-							<div class="patern-layer-three" style="background-image: url(images/main-slider/pattern-3.png)"></div>
-							<div class="title">Programa 2026</div>
-							<h1>Ensayos de Aptitud </h1>
-							<div class="text">Diversas fechas disponibles<br> </div>
-							<div class="btns-box">
-								<a href="ensayos.html" class="theme-btn btn-style-one"><span class="txt">Informes aquí</span></a>
-							</div>
-						</div>
-					</div>
-					
-				</div>
-			</div>
-          <!--Slider 1 end-->
-          
-          <!--Slider Simposio 2025-->
-            <div class="slide" style="background-image: url(images/simposio2025/si3.jpg)">
-				<div class="patern-layer-one" style="background-image: url(images/main-slider/pattern-1.png)"></div>
-				<div class="patern-layer-two" style="background-image: url(images/main-slider/pattern-2.png)"></div>
-				<div class="auto-container">
-					
-					<!-- Content Column -->
-					<div class="content-column">
-						<div class="inner-column">
-							<div class="patern-layer-three" style="background-image: url(images/simposio2025/si3.jpg)"></div>
-							<div class="title">Simposio de Ruido 2025</div>
-							<h1>VI Nacional </h1>
-							<div class="text">IV Latinoamericano<br>Octubre 30 y 31, 2025 </div>
-							<div class="btns-box">
-								<a href="simposio2025.html" class="theme-btn btn-style-one"><span class="txt">Informes aquí</span></a>
-							</div>
-						</div>
-					</div>
-					
-				</div>
-			</div>
-          <!--Slider Simposio end-->
-			
-			<div class="slide" style="background-image: url(images/main-slider/image-002.jpg)">
-				<div class="patern-layer-one" style="background-image: url(images/main-slider/pattern-1.png)"></div>
-				<div class="patern-layer-two" style="background-image: url(images/main-slider/pattern-2.png)"></div>
-				<div class="auto-container">
-				
-					<!-- Content Column -->
-					<div class="content-column">
-						<div class="inner-column">
-							<div class="patern-layer-three" style="background-image: url(images/main-slider/pattern-3.png)"></div>
-							<div class="title"></div>
-							<h1>Laboratorio de Ensayo <br> </h1>
-							<div class="text"> <br> </div>
-							<div class="btns-box">
-								<a href="laboratorio.html" class="theme-btn btn-style-one"><span class="txt">Información aquí</span></a>
-							</div>
-						</div>
-					</div>
-					
-				</div>
-			</div>
-			
-			<div class="slide" style="background-image: url(images/main-slider/image-03ias.jpg)">
-				<div class="patern-layer-one" style="background-image: url(images/main-slider/pattern-1.png)"></div>
-				<div class="patern-layer-two" style="background-image: url(images/main-slider/pattern-2.png)"></div>
-				<div class="auto-container">
-					<!-- Content Column -->
-					<div class="content-column">
-						<div class="inner-column">
-							<div class="patern-layer-three" style="background-image: url(images/main-slider/pattern-3.png)"></div>
-							<div class="title"></div>
-							<h1>Control de Ruido <br> </h1>
-							<div class="text"> <br> </div>
-							<div class="btns-box">
-								<a href="control.html" class="theme-btn btn-style-one"><span class="txt">Información aquí</span></a>
-							</div>
-						</div>
-					</div>
-					
-				</div>
-			</div>
-			
-			<div class="slide" style="background-image: url(images/main-slider/image-4.jpg)">
-				<div class="patern-layer-one" style="background-image: url(images/main-slider/pattern-1.png)"></div>
-				<div class="patern-layer-two" style="background-image: url(images/main-slider/pattern-2.png)"></div>
-				<div class="auto-container">
-					
-					<!-- Content Column -->
-					<div class="content-column">
-						<div class="inner-column">
-							<div class="patern-layer-three" style="background-image: url(images/main-slider/pattern-3.png)"></div>
-							<div class="title"></div>
-							<h1>SoundPLAN<br> </h1>
-							<div class="text"> <br> </div>
-							<div class="btns-box">
-								<a href="sound.html" class="theme-btn btn-style-one"><span class="txt">Información aquí</span></a>
-							</div>
-						</div>
-					</div>
-					
-				</div>
-			</div>
-
-			<div class="slide" style="background-image: url(images/main-slider/image-3.jpg)">
-				<div class="patern-layer-one" style="background-image: url(images/main-slider/pattern-1.png)"></div>
-				<div class="patern-layer-two" style="background-image: url(images/main-slider/pattern-2.png)"></div>
-				<div class="auto-container">
-					
-					<!-- Content Column -->
-					<div class="content-column">
-						<div class="inner-column">
-							<div class="patern-layer-three" style="background-image: url(images/main-slider/pattern-3.png)"></div>
-							<div class="title"></div>
-							<h1>Cirrus Research plc<br> </h1>
-							<div class="text"> <br> </div>
-							<div class="btns-box">
-								<a href="cirrus.html" class="theme-btn btn-style-one"><span class="txt">Información aquí</span></a>
-							</div>
-						</div>
-					</div>
-					
-				</div>
-			</div>
-			
-		</div>
-		
-	</section>
-	<!-- End Banner Section -->
-	
-	<!-- About Section -->
-	<section class="about-section">
-		<div class="auto-container">
-			<!-- Sec Title -->
-			<div class="sec-title">
-				<div class="title">Nosotros</div>
-				<h2>Ingeniería Acústica Spectrum <br> S.A. de C.V.  </h2>
-			</div>
-			<div class="row clearfix">
-				
-				<!-- Content Column -->
-				<div class="content-column col-lg-6 col-md-12 col-sm-12">
-					<div class="inner-column">
-						<div class="text"> Somos una empresa especialista en acústica enfocada en la planeación, diseño y desarrollo de ingeniería de proyectos industriales, corporativos, residenciales, comerciales y de grandes recintos, con el fin de brindar soluciones que ofrecen una experiencia única e integral. El equipo de especialistas y expertos está dedicado a satisfacer cada uno de los requerimientos en cada proyecto, es por ello que Ingeniería Acústica Spectrum se ha convertido en empresa líder en acústica y vibraciones en México. </div>
-						<div class="blocks-outer">
-						
-							<!-- Feature Block -->
-							<div class="feature-block">
-								<div class="inner-box">
-									<div class="icon flaticon-award-1"></div>
-									<h6>Experiencia</h6>
-									<div class="feature-text">Más de 35 años</div>
-								</div>
-							</div>
-							
-						</div>
-						
-					</div>
-				</div>
-				
-				<!-- Images Column -->
-				<div class="images-column col-lg-6 col-md-12 col-sm-12">
-					<div class="inner-column" style="background-image: url(images/icons/globe.png)">
-						<div class="pattern-layer" style="background-image: url(images/background/pattern-1.png)"></div>
-						<div class="images-outer parallax-scene-1">
-							<div class="image" data-depth="0.10">
-								<img src="images/resource/about-1.jpg" alt="Equipo y experiencia de Acústica Spectrum 1" />
-							</div>
-							<div class="image-two" data-depth="0.30">
-								<img src="images/resource/about-2.jpg" alt="Equipo y experiencia de Acústica Spectrum 2" />
-							</div>
-							<div class="image-three" data-depth="0.20">
-								<img src="images/resource/about-3.jpg" alt="Equipo y experiencia de Acústica Spectrum 3" />
-							</div>
-							<div class="image-four" data-depth="0.30">
-								<img src="images/resource/about-4.jpg" alt="Equipo y experiencia de Acústica Spectrum 4" />
-							</div>
-						</div>
-					</div>
-					
-				
-			</div>
-              <!--Google sliders-->
-              <div class="container-fluid py-5" id="home">
-                  <div class="d-flex justify-content-center align-items-center">
-                      <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQbL8-JohUqRuED09lcCXYwgW_JRFk3kpSxl-CT0rgRQgdJcaqkPqXBDaD6e2oNGw/embed?start=true&loop=true&delayms=3000"
-                              frameborder="0"
-                              width="680"
-                              height="589"
-                              allowfullscreen="true"
-                              mozallowfullscreen="true"
-                              webkitallowfullscreen="true">
-                      </iframe>
-                  </div>
-              </div>
-              <!--Google sliders End-->
-		</div>
-	</section>
-	<!-- End About Section -->
-      
-	<!-- Featured Section -->
-	<section class="featured-section">
-		<div class="auto-container">
-			<div class="row clearfix">
-				
-				<!-- Featured Block Two -->
-				<div class="feature-block-two col-lg-6 col-md-12 col-sm-12">
-					
-					</div>
-				</div>
-				
-				<!-- Featured Block Two -->
-				<div class="feature-block-two col-lg-6 col-md-12 col-sm-12">
-					
-					</div>
-				</div>
-				
-			</div>
-		</div>
-	</section>
-	<!-- End Featured Section -->
-	
-		<!-- Services Section Two -->
-		<section class="services-section-two margin-top">
-			<div class="auto-container">
-				<div class="upper-box">
-					<div class="icon-one" style="background-image: url(images/icons/icon-1.png)"></div>
-					<div class="icon-two" style="background-image: url(images/icons/icon-2.png)"></div>
-					<div class="icon-three" style="background-image: url(images/icons/icon-3.png)"></div>
-					<!-- Sec Title -->
-					<div class="sec-title light centered">
-						<div class="title"></div>
-						<h2>Servicios <br> </h2>
-					</div>
-				</div>
-				<div class="inner-container">
-					<div class="row clearfix">
-						
-						<!-- Service Block Two -->
-						<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-							<div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-								<div class="shape-one"></div>
-								<div class="shape-two"></div>
-								<div class="icon-box">
-									<span class="fa fa-bullseye"></span>
-								</div>
-								<h5><a href="protectores.html">Protectores Auditivos</a></h5>
-								<div class="text"></div>
-							</div>
-						</div>
-						
-						<!-- Service Block Two -->
-						<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-							<div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-								<div class="shape-one"></div>
-								<div class="shape-two"></div>
-								<div class="icon-box">
-									<span class="fa fa-bullseye"></span>
-								</div>
-								<h5><a href="laboratorio.html">Laboratorio de Ensayo</a></h5>
-								<div class="text"></div>
-							</div>
-						</div>
-						
-						<!-- Service Block Two -->
-						<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-							<div class="inner-box wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
-								<div class="shape-one"></div>
-								<div class="shape-two"></div>
-								<div class="icon-box">
-									<span class="fa fa-bullseye"></span>
-								</div>
-								<h5><a href="ensayos.html">Ensayos de Aptitud</a></h5>
-								<div class="text"></div>
-							</div>
-						</div>
-						
-						<!-- Service Block Two -->
-						<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-							<div class="inner-box wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
-								<div class="shape-one"></div>
-								<div class="shape-two"></div>
-								<div class="icon-box">
-									<span class="fa fa-bullseye"></span>
-								</div>
-								<h5><a href="control.html">Control de ruido</a></h5>
-								<div class="text"></div>
-							</div>
-						</div>
-						
-						<!-- Service Block Two -->
-						<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-							<div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-								<div class="shape-one"></div>
-								<div class="shape-two"></div>
-								<div class="icon-box">
-									<span class="fa fa-bullseye"></span>
-								</div>
-								<h5><a href="pruebas.html">Pruebas especiales</a></h5>
-								<div class="text"></div>
-							</div>
-						</div>
-						
-						<!-- Service Block Two -->
-						<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-							<div class="inner-box wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
-								<div class="shape-one"></div>
-								<div class="shape-two"></div>
-								<div class="icon-box">
-									<span class="fa fa-bullseye"></span>
-								</div>
-								<h5><a href="modelacion.html">Modelaciones acústicas</a></h5>
-								<div class="text"></div>
-							</div>
-						</div>
-						
-						<!-- Service Block Two -->
-						<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-							<div class="inner-box wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
-								<div class="shape-one"></div>
-								<div class="shape-two"></div>
-								<div class="icon-box">
-									<span class="fa fa-bullseye"></span>
-								</div>
-								<h5><a href="capacitacion.html">Capacitación</a></h5>
-								<div class="text"></div>
-							</div>
-						</div>
-
-						<!-- Service Block Two -->
-						<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-							<div class="inner-box wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
-								<div class="shape-one"></div>
-								<div class="shape-two"></div>
-								<div class="icon-box">
-									<span class="fa fa-bullseye"></span>
-								</div>
-								<h5><a href="arquitectonica.html">Acústica Arquitectónica</a></h5>
-								<div class="text"></div>
-							</div>
-						</div>
-						
-					</div>
-				</div>
-			</div>
-		</section>
-		<!-- End Services Section Two -->
-	
-	<!-- Services Section -->
-	<section class="services-section margin-top">
-		<div class="pattern-layer" style="background-image: url(images/background/pattern-2.png)"></div>
-		<div class="auto-container">
-			<!-- Sec Title -->
-			<div class="sec-title light centered">
-				<div class="title"></div>
-				<h2>Productos <br> </h2>
-			</div>
-			<div class="row clearfix">
-				
-				<!-- Service Block -->
-				<div class="service-block col-lg-3 col-md-6 col-sm-12">
-					<div class="inner-box">
-						<div class="icon-box">
-							<span class="fa fa-bullseye"></span>
-						</div>
-						<h5><a href="sound.html">Sound Plan </a></h5>
-						<a href="sound.html" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
-					</div>
-				</div>
-				
-				<!-- Service Block -->
-				<div class="service-block col-lg-3 col-md-6 col-sm-12">
-					<div class="inner-box">
-						<div class="icon-box">
-							<span class="fa fa-bullseye"></span>
-						</div>
-						<h5><a href="cirrus.html">Cirrus Research</a></h5>
-						<a href="cirrus.html" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
-					</div>
-				</div>
-				
-				<!-- Service Block -->
-				<div class="service-block col-lg-3 col-md-6 col-sm-12">
-					<div class="inner-box">
-						<div class="icon-box">
-							<span class="fa fa-bullseye"></span>
-						</div>
-						<h5><a href="cortinas.html">Cortinas Acústicas</a></h5>
-						<a href="cortinas.html" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
-					</div>
-				</div>
-				
-				<!-- Service Block -->
-				<div class="service-block col-lg-3 col-md-6 col-sm-12">
-					<div class="inner-box">
-						<div class="icon-box">
-							<span class="fa fa-bullseye"></span>
-						</div>
-						<h5><a href="cabinas.html">Cabinas Acústicas</a></h5>
-						<span class="arrow flaticon-long-arrow-pointing-to-the-right" aria-hidden="true"></span>
-					</div>
-				</div>
-				
-			</div>
-		</div>
-	</section>
-	<!-- End Services Section -->
-
-	
-	
-	
-		<!-- Start News Section -->
-		
-		<!-- End News Section -->
-
-		<!--Sponsors Section-->
-	<section class="sponsors-section style-three">
-		<div class="auto-container">
-			
-                <!--Sponsors Slider-->
-				<div class="sec-title centered">
-					<div class="title"></div>
-					<h2>Algunos clientes <br> </h2>
-				</div>
-                <ul class="sponsors-carousel owl-carousel owl-theme">
-					<li><div class="image-box"><img src="images/clients/23.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/32.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/00000.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/0000.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/000.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/00.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/01.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/02.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/03.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/04.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/5.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/6.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/7.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/8.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/9.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/10.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/11.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/12.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/13.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/14.png" alt=""></div></li>
-                    <li><div class="image-box"><img src="images/clients/15.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/16.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/17.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/18.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/19.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/20.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/21.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/22.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/24.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/25.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/27.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/28.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/29.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/30.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/31.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/33.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/34.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/35.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/36.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/37.png" alt=""></div></li>
-					<li><div class="image-box"><img src="images/clients/38.png" alt=""></div></li>
-				</ul>
-            </div>
-			
-		</div>
-	</section>
-	<!--End Sponsors Section-->
-	
-	<!-- Cases Section -->
-	<!-- End Cases Section -->
-	
-	
-
-	
-	
-			
-		<!-- Main Footer -->
-{{> partials/footers/compliance.html}}
-	
-	
+<body class="premium-home industrial-home">
+{{> partials/headers/main.html}}
+<main>
+<section class="premium-hero" aria-labelledby="home-title">
+<img src="images/main-slider/image-002.jpg" alt="Sonómetro Cirrus durante una medición de ruido industrial" fetchpriority="high">
+<div class="auto-container premium-hero-content">
+<h1 id="home-title">Ingeniería para<br>un entorno<br>con menos ruido.</h1>
+<p>Acústica Spectrum. Más de 36 años de experiencia en medición, análisis y control de ruido y vibraciones.</p>
+<a class="glass-button" href="#especialidades">Explorar soluciones industriales <span class="fa fa-arrow-down" aria-hidden="true"></span></a>
 </div>
-<!--End pagewrapper-->
-<!--Scroll to top-->
-<div class="scroll-to-top scroll-to-target" data-target="html"><span class="fa fa-arrow-up"></span></div>
-
-{{> partials/scripts/base-start.html}}
-{{> partials/scripts/parallax.html}}
-{{> partials/scripts/carousel.html}}
-{{> partials/scripts/animation.html}}
-{{> partials/scripts/base-end.html}}
-
+<nav class="hero-glass-nav" aria-label="Explorar especialidades">
+<a href="laboratorio.html"><span><small>Laboratorio de ensayo</small>Medición de ruido</span><span class="fa fa-arrow-right" aria-hidden="true"></span></a>
+<a href="control.html"><span><small>Ingeniería aplicada</small>Control de ruido</span><span class="fa fa-arrow-right" aria-hidden="true"></span></a>
+<a href="#instrumentacion"><span><small>Tecnología especializada</small>Instrumentación</span><span class="fa fa-arrow-right" aria-hidden="true"></span></a>
+</nav>
+</section>
+<section class="premium-story" id="trayectoria">
+<div class="auto-container">
+<h2>Más de 36 años.<br>Una especialidad:<br>la acústica.</h2>
+<div><p>El ruido industrial requiere comprender la fuente, el entorno y las condiciones de operación. Por eso, cada proyecto comienza con medir y analizar antes de proponer una solución.</p><p>Somos una empresa mexicana con más de 36 años de experiencia en acústica y vibraciones. Integramos medición, análisis, diseño y soluciones para la industria, la arquitectura y los espacios de trabajo.</p><a class="editorial-link" href="historia.html">Conozca a Spectrum <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div>
+</div>
+</section>
+<section class="premium-specialties auto-container" id="especialidades">
+<div class="premium-section-heading"><h2>Del diagnóstico<br>a la solución.</h2><p>Medición, evaluación y control de ruido y vibraciones para las necesidades de su operación.</p></div>
+<div class="specialty-layout">
+<figure class="specialty-photo"><img src="images/resource/ruido-1.jpg" alt="Solución de control de ruido industrial de Spectrum" loading="lazy" width="570" height="445"><figcaption>Control de ruido. Ingeniería aplicada a la industria.</figcaption></figure>
+<div class="service-stories">
+<details open><summary>Mediciones de ruido y vibraciones <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Evaluación de fuentes fijas, ambiente laboral y otras fuentes de ruido. Consulte las pruebas y los alcances del laboratorio para su proyecto.</p><a class="editorial-link" href="laboratorio.html">Explorar el laboratorio <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
+<details><summary>Control de ruido <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Diagnóstico del problema, análisis de necesidades y diseño de soluciones para controlar el ruido y las vibraciones.</p><a class="editorial-link" href="control.html">Conocer las soluciones <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
+<details><summary>Modelación acústica <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Análisis del comportamiento acústico actual y predictivo en ciudades, edificaciones, industria, aeropuertos y espacios habitables.</p><a class="editorial-link" href="modelacion.html">Explorar la modelación <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
+<details><summary>Acústica arquitectónica <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Diseño y acondicionamiento para salas de juntas, estudios, salas de conciertos, espacios comerciales y otros recintos.</p><a class="editorial-link" href="arquitectonica.html">Diseñar un mejor espacio <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
+<details><summary>Pruebas y formación especializada <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Pruebas especiales, ensayos de aptitud y capacitación para quienes trabajan con el sonido y su medición.</p><a class="editorial-link" href="pruebas.html">Consultar pruebas <span class="fa fa-arrow-right" aria-hidden="true"></span></a><br><a class="editorial-link" href="capacitacion.html">Consultar capacitación <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
+</div>
+</div>
+</section>
+<section class="premium-products" id="instrumentacion">
+<div class="auto-container">
+<div class="premium-section-heading"><h2>Herramientas de precisión.<br>Soluciones de aislamiento.</h2><p>Instrumentos, software y soluciones de aislamiento para necesidades acústicas concretas.</p></div>
+<div class="product-showcase">
+<a class="premium-product" href="cirrus.html"><img src="images/resource/service-02.jpg" alt="Instrumento de medición Cirrus en su estuche" loading="lazy" width="570" height="445"><h3>Cirrus Research <span class="fa fa-arrow-right" aria-hidden="true"></span></h3><p>Instrumentación profesional para la medición acústica.</p></a>
+<a class="premium-product" href="sound.html"><img src="images/main-slider/image-4.jpg" alt="Modelación de ruido en SoundPLAN" loading="lazy" width="570" height="445"><h3>SoundPLAN <span class="fa fa-arrow-right" aria-hidden="true"></span></h3><p>Software especializado para analizar y modelar el sonido.</p></a>
+<a class="premium-product" href="cabinas.html"><img src="images/gallery/cab02.jpg" alt="Cabina acústica con puerta y ventana de inspección" loading="lazy" width="570" height="445"><h3>Cabinas acústicas <span class="fa fa-arrow-right" aria-hidden="true"></span></h3><p>Soluciones de aislamiento y acondicionamiento acústico.</p></a>
+</div>
+<div class="isolation-links"><a href="cortinas.html"><img src="images/gallery/CR1.jpg" alt="Cortinas acústicas de Spectrum" loading="lazy"><span>Cortinas acústicas<small>Control acústico flexible</small></span><span class="fa fa-arrow-right" aria-hidden="true"></span></a><a href="puertas.html"><img src="images/gallery/CR17.jpg" alt="Puertas acústicas de Spectrum" loading="lazy"><span>Puertas acústicas<small>Aislamiento para accesos</small></span><span class="fa fa-arrow-right" aria-hidden="true"></span></a></div>
+</div>
+</section>
+<section class="premium-values auto-container">
+<h2>Nuestra forma de hacer ingeniería.</h2>
+<div class="values-row"><div><h3>Rigor en el diagnóstico.</h3><p>Partimos de la medición y del análisis de las condiciones de cada proyecto.</p></div><div><h3>Soluciones con contexto.</h3><p>Relacionamos acústica, entorno y uso del espacio para plantear la solución.</p></div><div><h3>Experiencia aplicada.</h3><p>Más de 36 años de experiencia al servicio de proyectos industriales, corporativos y arquitectónicos.</p></div></div>
+</section>
+<section class="industrial-story"><img src="images/gallery/NOM81-01.jpg" alt="Medición de ruido en campo" loading="lazy"><div class="industrial-story-copy"><h2>Medir es el principio.<br>Entenderlo cambia todo.</h2><p>Una medición describe lo que sucede. El análisis permite identificar el problema y orientar el diseño de la solución. En Spectrum integramos ambos para abordar el ruido y las vibraciones en cada entorno.</p><a class="glass-button" href="laboratorio.html">Conocer el laboratorio <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div></section>
+<section class="spectrum-catalog" id="soluciones" data-catalog aria-label="Catálogo de soluciones">
+<div class="auto-container">
+<details class="catalog-disclosure"><summary>Todos nuestros servicios y productos</summary>
+<div class="catalog-controls" hidden><label for="solution-search">Buscar una solución<input id="solution-search" type="search" placeholder="Ruido, laboratorio, cabinas…" autocomplete="off"></label><label for="solution-category">Categoría<select id="solution-category"><option value="all">Todas las soluciones</option><option value="servicio">Servicios</option><option value="producto">Productos</option></select></label></div>
+<p class="catalog-count" role="status" aria-live="polite"></p>
+<div class="catalog-grid">
+{{> partials/catalog.html}}
+</div>
+<div class="catalog-empty" hidden><h3>No encontramos esa solución</h3><p>Pruebe con otro término o consulte todas las opciones.</p><button type="button" data-reset>Restablecer búsqueda</button></div>
+</details>
+</div>
+</section>
+<section class="spectrum-feature"><div class="auto-container feature-grid"><img src="images/resource/ENSAYO_DE_APTITUD_2026.jpg" alt="Programa de ensayos de aptitud 2026" loading="lazy"><div><h2>Ensayos de aptitud.<br>Programa 2026.</h2><p>Consulte el programa y las fechas disponibles para participar.</p><a class="spectrum-cta" href="ensayos.html">Consultar el programa <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div></div></section>
+<section class="spectrum-clients"><div class="auto-container"><h2>Algunos de nuestros clientes</h2><div class="client-grid">
+{{> partials/clients.html}}
+</div></div></section>
+{{> partials/premium-invitation.html}}
+</main>
+{{> partials/footers/main.html}}
+{{> partials/widgets/whatsapp.html}}
 </body>
 </html>

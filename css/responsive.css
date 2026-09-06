@@ -232,6 +232,19 @@ h1{
 		margin-top:10px;
 	}
 
+.privacy-notice-visual{
+		grid-template-columns:1fr;
+		padding:24px;
+	}
+
+.privacy-notice-copy h3{
+		font-size:24px;
+	}
+
+.privacy-notice-document object{
+		height:560px;
+	}
+
 .experiance-tabs .tabs-content .text br{
 		display:none;
 	}

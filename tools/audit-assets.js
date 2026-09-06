@@ -93,7 +93,7 @@ function normalizeReference(reference, source) {
     return null;
   }
 
-  value = value.split("#", 1)[0].split("?", 1)[0];
+  value = decodeURI(value.split("#", 1)[0].split("?", 1)[0]);
   if (!value) return null;
 
   const base = source.generated ? "" : path.posix.dirname(source.relative);
@@ -149,7 +149,7 @@ const referenceSources = [
   ...publicFiles.filter((file) => {
     const extension = path.extname(file.relative).toLowerCase();
     if (!textExtensions.has(extension)) return false;
-    return !(extension === ".html" && !file.relative.includes("/"));
+    return true;
   }),
   ...walkGeneratedPages(),
 ];

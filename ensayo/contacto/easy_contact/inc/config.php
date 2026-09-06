@@ -52,7 +52,7 @@
 
 	$rateLimitError = 'Espera unos segundos antes de enviar otro mensaje.';
 
-	$sendError = 'No pudimos enviar tu mensaje en este momento. Inténtalo nuevamente más tarde.';
+	$sendError = 'No pudimos enviar su mensaje en este momento. Inténtelo nuevamente más tarde.';
 	
 	
 	

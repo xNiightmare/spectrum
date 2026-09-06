@@ -24,7 +24,7 @@ function cleanReference(reference) {
 }
 
 function resolveReference(page, reference) {
-  const clean = cleanReference(reference);
+  const clean = decodeURI(cleanReference(reference));
   if (!clean || isExternal(clean)) return null;
 
   const relative = clean.startsWith("/")

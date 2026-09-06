@@ -219,7 +219,7 @@ $returnLabel = $isEssayConfirmation ? 'ensayos' : 'contacto';
 							</div>
 							<div class="content-box">
 								<h2>Nosotros</h2>
-								<p class="text">Somos una empresa con más de 31 años de experiencia. Consulta nuestros Productos, Servicios y Ensayos de Aptitud.</p>
+								<p class="text">Somos una empresa mexicana con más de 36 años de experiencia. Consulte nuestros Productos, Servicios y Ensayos de Aptitud.</p>
 								<a href="/ensayos.html" class="theme-btn btn-style-two"><span class="txt">Ensayos de Aptitud</span></a>
 							</div>
 							<div class="contact-info">

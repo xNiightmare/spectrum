@@ -23,7 +23,7 @@ $respondSubject = 'Gracias por contactarnos!';
 $respondMessage = '
 HOLA!
 
-¡Gracias por contactarnos! Agradecemos tu participación.Su mensaje requiere una respuesta,
+¡Gracias por contactarnos! Agradecemos su participación. Su mensaje requiere una respuesta,
 nos comunicaremos con usted lo antes posible.
 
 
