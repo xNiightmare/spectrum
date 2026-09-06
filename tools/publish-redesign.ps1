@@ -51,7 +51,7 @@ try {
     }
     foreach ($relative in @('index.html','contact.html','laboratorio.html')) {
         $response = Invoke-WebRequest ('https://www.acusticaspectrum.com/' + $relative + '?release=' + $revisionId) -TimeoutSec 30
-        if ($response.StatusCode -ne 200 -or !$response.Content.Contains('design.css?v=20260906t1')) { throw "HTTP verification failed: $relative" }
+        if ($response.StatusCode -ne 200 -or !$response.Content.Contains('design.css?v=20260906t2')) { throw "HTTP verification failed: $relative" }
         if ($relative -eq 'contact.html' -and !$response.Content.Contains('maps/embed?pb=')) { throw 'Map missing remotely.' }
         if ($relative -eq 'index.html' -and !$response.Content.Contains('modern-home')) { throw 'New home missing remotely.' }
     }

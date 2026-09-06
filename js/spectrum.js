@@ -79,3 +79,31 @@
  const formFrame=document.querySelector('.contact-form-frame');
  if(formFrame)addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==formFrame.contentWindow||event.data?.type!=='spectrum-form-height')return;const height=event.data.height;if(Number.isFinite(height)&&height>=100&&height<=4000)formFrame.style.height=Math.ceil(height)+16+'px';});
 })();
+/* Photographic sequence and editorial motion; all content remains available without JS. */
+(() => {
+ const home=document.querySelector('.modern-home');if(!home)return;
+ const preference=matchMedia('(prefers-reduced-motion: reduce)');
+ const pause=document.querySelector('[data-motion-toggle]');let paused=preference.matches;
+ const apply=()=>{home.classList.toggle('motion-enabled',!preference.matches);home.classList.toggle('motion-paused',paused);if(pause){pause.textContent=paused?'Activar movimiento':'Pausar movimiento';pause.setAttribute('aria-pressed',String(paused));}};
+ pause?.addEventListener('click',()=>{paused=!paused;apply();});preference.addEventListener('change',()=>{paused=preference.matches;apply();});apply();
+ const hero=document.querySelector('.home-hero'),scenes=[document.querySelector('.hero-image'),...document.querySelectorAll('.hero-scene')];
+ const labels=['Medición industrial','Acústica arquitectónica','Control de ruido'];let scene=0,heroVisible=true;
+ const showScene=()=>{scene=(scene+1)%scenes.length;scenes.forEach((img,i)=>{img.classList.toggle('is-active',i===scene);if(i===0)img.classList.toggle('is-inactive',scene!==0);});document.querySelector('.scene-caption').textContent=`0${scene+1} / 03 · ${labels[scene]}`;};
+ document.querySelector('[data-scene-next]')?.addEventListener('click',showScene);
+ if(!preference.matches)document.querySelector('.hero-playback').hidden=false;
+ new IntersectionObserver(entries=>heroVisible=entries[0].isIntersecting).observe(hero);
+ setInterval(()=>{if(!paused&&!preference.matches&&!document.hidden&&heroVisible&&!hero.matches(':focus-within'))showScene();},7500);
+ const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('is-in-view');if(!paused&&!preference.matches)target.classList.add('reveal-animate');observer.unobserve(target);}}),{threshold:.15});
+ document.querySelectorAll('.process-path li,.technology-item,.principles-grid article,.about-visual').forEach((item,i)=>{item.style.animationDelay=`${i%3*100}ms`;observer.observe(item);});
+ document.querySelectorAll('[data-carousel]').forEach(section=>{
+  const track=section.querySelector('.carousel-track'),controls=section.querySelector('.carousel-controls');if(!track||!controls)return;
+  let visible=false,stopped=false,hover=false;const button=document.createElement('button');button.type='button';button.dataset.autoplay='';button.textContent='Pausar carrusel';button.setAttribute('aria-pressed','false');controls.append(button);
+  const refresh=()=>{button.textContent=stopped?'Activar carrusel':'Pausar carrusel';button.setAttribute('aria-pressed',String(stopped));};
+  button.addEventListener('click',()=>{stopped=!stopped;refresh();});
+  track.addEventListener('pointerdown',()=>{stopped=true;refresh();},{passive:true});track.addEventListener('keydown',()=>{stopped=true;refresh();});
+  section.querySelectorAll('[data-prev],[data-next]').forEach(b=>b.addEventListener('click',()=>{stopped=true;refresh();}));
+  section.addEventListener('mouseenter',()=>hover=true);section.addEventListener('mouseleave',()=>hover=false);
+  new IntersectionObserver(entries=>visible=entries[0].isIntersecting,{threshold:.2}).observe(section);
+  setInterval(()=>{if(!visible||hover||stopped||paused||preference.matches||document.hidden||section.matches(':focus-within'))return;const distance=track.children[1].offsetLeft-track.children[0].offsetLeft;const atEnd=track.scrollLeft>=track.scrollWidth-track.clientWidth-4;track.scrollTo({left:atEnd?0:track.scrollLeft+distance,behavior:'smooth'});},section.classList.contains('clients-section')?2800:5200);
+ });
+})();
