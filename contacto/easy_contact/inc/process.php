@@ -2,6 +2,13 @@
 
 $successSent = false;
 $formErrorMessage = '';
+require_once __DIR__ . '/request-guard.php';
+$guardError = easyContactRequestGuard($easyForm->field);
+if ($guardError !== null) {
+    http_response_code($guardError[0]);
+    $formErrorMessage = $guardError[1];
+    return;
+}
 
 if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
 	$hasErrors = false;
@@ -20,6 +27,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') 
 	if (!easyContactHashEquals($sessionToken, $postedToken) || $honeypot !== '') {
 		$hasErrors = true;
 		$formErrorMessage = $securityError;
+		http_response_code(403);
 	}
 
 	foreach ($easyForm->field as $varName => $arrValue) {
@@ -167,7 +175,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') 
 
 		$mailSent = false;
 		try {
-			$mailSent = $phpMailer->send();
+			$mailSent = getenv('CONTACT_DISABLE_DELIVERY') === '1' ? false : $phpMailer->send();
 		} catch (Exception $exception) {
 			$mailSent = false;
 		}

@@ -14,7 +14,7 @@
 	$mailFrom = getenv('CONTACT_FROM_EMAIL') ?: 'noreply@acusticaspectrum.com';
 	
 	$contactTemplate = 'aqua';
-	$formDescription = 'Contáctanos';
+	$formDescription = 'Cuéntenos qué necesita resolver. Los campos con asterisco son obligatorios.';
 	
 	$autoResponder = true;
 	
@@ -24,11 +24,11 @@
 	/* =====  Redirection Configuration after Successful Submission - (Uses Javascript) ===== */
 	//If $enableRedirection is true, it redirects to specific URL specify in $redirectToURL. 
 	//If $enableRedirection is false, it will display ($successMessage) on the same page of contact form.
-	$enableRedirection = true;
+	$enableRedirection = false;
 	
 	$redirectToURL = 'https://acusticaspectrum.com/contacto/redi.php';
 	 
-	$successMessage = 'Gracias, Tu mensaje se envio correctamente.';
+	$successMessage = 'Gracias. Su mensaje se ha enviado correctamente. Nuestro equipo atenderá su consulta.';
 	
 	
 	
@@ -48,9 +48,9 @@
 	
 	$invalidPhoneNumber = 'Número de teléfono no válido, solo acepta dígitos y caracteres de teléfono';
 
-	$securityError = 'La sesión del formulario expiró. Actualiza la página e inténtalo nuevamente.';
+	$securityError = 'La sesión del formulario expiró. Actualice la página e inténtelo nuevamente.';
 
-	$rateLimitError = 'Espera unos segundos antes de enviar otro mensaje.';
+	$rateLimitError = 'Espere unos segundos antes de enviar otro mensaje.';
 
 	$sendError = 'No pudimos enviar su mensaje en este momento. Inténtelo nuevamente más tarde.';
 	
@@ -84,12 +84,15 @@
 	/* =====  They are displayed according to their arrangement here  ===== */
 	
 	$easyForm->createTextBox('fullname', 'Nombre Completo', true, 70);
-	$easyForm->createEmail('Mail', 70);
+	$easyForm->createTextBox('company', 'Empresa (opcional)', false, 120);
+	$easyForm->createEmail('Correo electrónico', 70);
 	
 	$easyForm->createPhone('telephone', 'Teléfono', true, 20);
 		$easyForm->createSubject('Asunto', true, 70);
 	
-	$easyForm->createTextArea('message', 'Mensaje', true, 5000);
+	$easyForm->createComboBox('service', 'Servicio de interés', true);
+    foreach (array('Laboratorio de ensayo', 'Ensayos de aptitud', 'Control de ruido', 'Pruebas especiales', 'Modelación acústica', 'Acústica arquitectónica', 'Capacitación', 'Protectores auditivos', 'Productos y tecnología', 'Otra consulta') as $option) $easyForm->addComboBoxOption('service', $option);
+    $easyForm->createTextArea('message', 'Mensaje', true, 5000);
 	
 	//byte size conversion: 1000 bytes = 1kb, 1000000 bytes = 1mb, 1000000000 = 1gb
 	
@@ -134,6 +137,8 @@
 	$phpMailer->Password = $smtpPassword;                          
 	$phpMailer->isHTML(true); 
 	$phpMailer->CharSet = 'UTF-8';
+	$phpMailer->Timeout = 15;
+	$phpMailer->SMTPDebug = 0;
 	
 	$formEnctype = '';
 	if ($easyForm->hasFileUpload)

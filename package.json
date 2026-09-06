@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "site:extract": "node tools/extract-templates.js",
-    "site:build": "node tools/build-site.js",
+    "site:build": "node tools/build-site.js && node tools/build-metadata.js",
     "site:check": "node tools/build-site.js --check",
     "site:baseline": "node tools/build-site.js --baseline",
     "site:audit": "node tools/audit-site.js",
@@ -12,7 +12,7 @@
     "php:lint": "node tools/lint-php.js",
     "assets:clean": "node tools/remove-unused-assets.js",
     "assets:clean:write": "node tools/remove-unused-assets.js --write",
-    "site:publish-local": "node tools/build-site.js --write-root",
+    "site:publish-local": "node tools/build-site.js --write-root && node tools/build-metadata.js",
     "assets:dedupe": "node tools/consolidate-assets.js",
     "assets:dedupe:write": "node tools/consolidate-assets.js --write",
     "frontend:clean": "node tools/clean-frontend-assets.js",
@@ -24,7 +24,9 @@
     "functional:clean": "node tools/clean-functional-html.js",
     "functional:clean:write": "node tools/clean-functional-html.js --write",
     "accessibility:prepare": "node tools/prepare-accessibility-seo.js",
-    "accessibility:prepare:write": "node tools/prepare-accessibility-seo.js --write"
+    "accessibility:prepare:write": "node tools/prepare-accessibility-seo.js --write",
+    "lint": "node --check js/spectrum.js && node --check js/contact-form.js && node tools/lint-php.js",
+    "test": "node tools/test-form-security.js && node tools/verify-taste.js"
   },
   "devDependencies": {
     "php-parser": "^3.7.0"

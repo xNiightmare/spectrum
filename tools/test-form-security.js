@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict');
+const base=process.env.TEST_BASE_URL||'http://127.0.0.1:4173';
+if(!/^http:\/\/(127\.0\.0\.1|localhost):/.test(base))throw Error('Run only against a local server with CONTACT_DISABLE_DELIVERY=1.');
+(async()=>{let checks=0;for(const endpoint of ['/contacto/contact.php','/ensayo/contacto/contact.php']){
+ const get=await fetch(base+endpoint);assert.equal(get.status,200);const html=await get.text();const token=html.match(/name="csrf_token" value="([^"]+)"/)[1];const cookie=get.headers.getSetCookie().map(v=>v.split(';')[0]).join('; ');
+ const valid={csrf_token:token,company_website:'',fullname:'Prueba técnica',company:'',email:'quality@example.invalid',telephone:'5555555555',subject:'Verificación local',service:'Control de ruido',message:'Mensaje de prueba local sin envío.',privacy:'1',submit:'1'};
+ const post=async(body,type='application/x-www-form-urlencoded')=>fetch(base+endpoint,{method:'POST',headers:{Cookie:cookie,'Content-Type':type},body:typeof body==='string'?body:new URLSearchParams(body)});
+ let r=await post({...valid,privacy:''});assert.equal(r.status,422);checks++;
+ r=await post({...valid,unexpected:'value'});assert.equal(r.status,422);checks++;
+ const array=new URLSearchParams(valid);array.delete('email');array.append('email[]','quality@example.invalid');r=await post(array.toString());assert.equal(r.status,422);checks++;
+ r=await post({...valid,email:'quality@example.invalid\r\nBcc:test@example.invalid'});assert.equal(r.status,422);checks++;
+ r=await post({...valid,message:'a'.repeat(5001)});assert.equal(r.status,422);checks++;
+ r=await post(JSON.stringify(valid),'application/json');assert.equal(r.status,415);checks++;
+ r=await post('message='+'a'.repeat(17000));assert.equal(r.status,413);checks++;
+ r=await post({...valid,csrf_token:'invalid'});assert.equal(r.status,403);checks++;
+ r=await post({...valid,company_website:'spam.example'});assert.equal(r.status,403);checks++;
+ r=await post({...valid,fullname:'<script>alert(1)</script>'});const escaped=await r.text();assert(escaped.includes('&lt;script&gt;'));assert(!escaped.includes('class="form-success"'));assert(escaped.includes('No pudimos enviar'));checks++;
+ for(let i=0;i<4;i++)r=await post(valid);assert.equal(r.status,429);checks++;
+ r=await fetch(base+endpoint,{method:'PUT'});assert.equal(r.status,405);checks++;
+ console.log(endpoint+': request validation, CSRF, escaping, disabled-delivery failure and rate limit passed.');
+ }console.log(checks+' security checks passed.');})().catch(e=>{console.error(e);process.exitCode=1});

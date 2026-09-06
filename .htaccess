@@ -1,20 +1,35 @@
-<IfModule mod_autoindex.c>
-    Options -Indexes
+Options -Indexes
+LimitRequestBody 16384
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+ RewriteEngine On
+ RewriteRule "(^|/)easy_contact/(inc|vendor)(/|$)" - [F,L]
+ RewriteRule "(^|/)(\.git|\.vscode|\.agents|\.impeccable|source-assets|reports|site-src|tools|node_modules)(/|$)" - [F,L]
 </IfModule>
-
-<FilesMatch "(?i)(^\.|\.(sql|psd|log|ini|env|bak|dist|map)$|^(package(-lock)?\.json|SITE_MAINTENANCE\.md)$)">
-    <IfModule mod_authz_core.c>
-        Require all denied
-    </IfModule>
-    <IfModule !mod_authz_core.c>
-        Order allow,deny
-        Deny from all
-    </IfModule>
+<FilesMatch "(?i)(^\.|\.(sql|psd|log|ini|env|bak|dist|map|key|pem|p12|pfx)$|^(package(-lock)?\.json|skills-lock\.json|.*\.md)$)">
+ <IfModule mod_authz_core.c>
+  Require all denied
+ </IfModule>
+ <IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+ </IfModule>
 </FilesMatch>
-
 <IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "SAMEORIGIN"
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
-    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+ Header always set X-Content-Type-Options "nosniff"
+ Header always set X-Frame-Options "SAMEORIGIN"
+ Header always set Referrer-Policy "strict-origin-when-cross-origin"
+ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+ Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+ # Legacy technical pages retain inline presentation attributes; scripts do not permit unsafe-inline/eval.
+ Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-NqHl1gwoI5IbjYc+5LqLbc4XKv1UwT9i9kY8hhLg+TI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self' https://www.google.com https://drive.google.com; object-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+ <FilesMatch "\.(css|js|woff2?|ttf|webp|png|jpe?g)$">
+  Header set Cache-Control "public, max-age=604800"
+ </FilesMatch>
+ <FilesMatch "\.html$">
+  Header set Cache-Control "public, max-age=0, must-revalidate"
+ </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+ AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
 </IfModule>

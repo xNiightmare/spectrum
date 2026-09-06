@@ -1,79 +1,52 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 {{> partials/head.html}}
-<link href="css/liquid.css?v=20260906" rel="stylesheet">
+<link rel="preload" as="image" href="images/optimized/industrial-1600.webp" imagesrcset="images/optimized/industrial-800.webp 800w, images/optimized/industrial-1600.webp 1600w" imagesizes="100vw">
 </head>
-<body class="premium-home industrial-home">
+<body class="modern-home">
 {{> partials/headers/main.html}}
-<main>
-<section class="premium-hero" aria-labelledby="home-title">
-<img src="images/main-slider/image-002.jpg" alt="Sonómetro Cirrus durante una medición de ruido industrial" fetchpriority="high">
-<div class="auto-container premium-hero-content">
-<h1 id="home-title">Ingeniería para<br>un entorno<br>con menos ruido.</h1>
-<p>Acústica Spectrum. Más de 36 años de experiencia en medición, análisis y control de ruido y vibraciones.</p>
-<a class="glass-button" href="#especialidades">Explorar soluciones industriales <span class="fa fa-arrow-down" aria-hidden="true"></span></a>
-</div>
-<nav class="hero-glass-nav" aria-label="Explorar especialidades">
-<a href="laboratorio.html"><span><small>Laboratorio de ensayo</small>Medición de ruido</span><span class="fa fa-arrow-right" aria-hidden="true"></span></a>
-<a href="control.html"><span><small>Ingeniería aplicada</small>Control de ruido</span><span class="fa fa-arrow-right" aria-hidden="true"></span></a>
-<a href="#instrumentacion"><span><small>Tecnología especializada</small>Instrumentación</span><span class="fa fa-arrow-right" aria-hidden="true"></span></a>
-</nav>
+<main id="contenido" tabindex="-1">
+<section class="home-hero" aria-labelledby="home-title">
+ <picture><source type="image/webp" srcset="images/optimized/industrial-800.webp 800w, images/optimized/industrial-1600.webp 1600w" sizes="100vw"><img class="hero-image" src="images/main-slider/image-002.jpg" alt="Sonómetro Cirrus en una medición de ruido industrial de Spectrum" width="1920" height="1000" fetchpriority="high"></picture>
+ <div class="container hero-content">
+  <p class="hero-label">Ingeniería acústica, ruido y vibraciones</p>
+  <h1 id="home-title">El sonido,<br>bajo control.</h1>
+  <p class="hero-description">Medición, análisis y soluciones acústicas para su industria, sus espacios y las personas que los habitan.</p>
+  <div class="hero-actions"><a class="button" href="contact.html#consulta">Solicitar asesoría <span class="fa fa-arrow-right" aria-hidden="true"></span></a><a class="button button-glass" href="#especialidades">Conocer servicios <span class="fa fa-arrow-down" aria-hidden="true"></span></a></div>
+ </div>
+ <svg class="hero-wave" viewBox="0 0 700 150" aria-hidden="true"><path d="M0 75H150C160 75 160 60 170 60S180 90 190 90S200 40 210 40S220 110 230 110S240 15 250 15S260 135 270 135S280 35 290 35S300 115 310 115S320 50 330 50S340 100 350 100S360 65 370 65S380 85 390 85S400 75 410 75H700"/></svg>
 </section>
-<section class="premium-story" id="trayectoria">
-<div class="auto-container">
-<h2>Más de 36 años.<br>Una especialidad:<br>la acústica.</h2>
-<div><p>El ruido industrial requiere comprender la fuente, el entorno y las condiciones de operación. Por eso, cada proyecto comienza con medir y analizar antes de proponer una solución.</p><p>Somos una empresa mexicana con más de 36 años de experiencia en acústica y vibraciones. Integramos medición, análisis, diseño y soluciones para la industria, la arquitectura y los espacios de trabajo.</p><a class="editorial-link" href="historia.html">Conozca a Spectrum <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div>
-</div>
+<section class="experience-strip" id="experiencia" aria-label="Experiencia de Spectrum"><div class="container experience-grid"><div><strong><span data-count="36">36</span>+</strong><p>Años de experiencia<br>en acústica y vibraciones</p></div><div><strong>2005</strong><p>Sistema de Gestión conforme a IMNC 17025,<br>acreditado desde 2005</p></div><div><strong>8</strong><p>Servicios especializados,<br>de la medición al diseño</p></div></div></section>
+<section class="container about-section-new section-space" id="nosotros">
+ <div class="about-copy" data-reveal><h2>Escuchamos el entorno.<br>Entendemos su proyecto.</h2><p>Somos una empresa mexicana dedicada a la planeación, diseño y desarrollo de ingeniería acústica. Conectamos experiencia, medición y análisis para plantear soluciones concretas.</p><p>Trabajamos en proyectos industriales, corporativos y arquitectónicos, desde el diagnóstico de ruido hasta el acondicionamiento de los espacios.</p><a class="text-link" href="historia.html">Conozca nuestra historia <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div>
+ <figure class="about-visual" data-reveal><img src="images/optimized/architecture.webp" alt="Medición acústica en una sala de juntas" width="570" height="445" loading="lazy"><figcaption>La precisión comienza en el lugar donde sucede el sonido.</figcaption></figure>
 </section>
-<section class="premium-specialties auto-container" id="especialidades">
-<div class="premium-section-heading"><h2>Del diagnóstico<br>a la solución.</h2><p>Medición, evaluación y control de ruido y vibraciones para las necesidades de su operación.</p></div>
-<div class="specialty-layout">
-<figure class="specialty-photo"><img src="images/resource/ruido-1.jpg" alt="Solución de control de ruido industrial de Spectrum" loading="lazy" width="570" height="445"><figcaption>Control de ruido. Ingeniería aplicada a la industria.</figcaption></figure>
-<div class="service-stories">
-<details open><summary>Mediciones de ruido y vibraciones <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Evaluación de fuentes fijas, ambiente laboral y otras fuentes de ruido. Consulte las pruebas y los alcances del laboratorio para su proyecto.</p><a class="editorial-link" href="laboratorio.html">Explorar el laboratorio <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
-<details><summary>Control de ruido <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Diagnóstico del problema, análisis de necesidades y diseño de soluciones para controlar el ruido y las vibraciones.</p><a class="editorial-link" href="control.html">Conocer las soluciones <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
-<details><summary>Modelación acústica <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Análisis del comportamiento acústico actual y predictivo en ciudades, edificaciones, industria, aeropuertos y espacios habitables.</p><a class="editorial-link" href="modelacion.html">Explorar la modelación <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
-<details><summary>Acústica arquitectónica <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Diseño y acondicionamiento para salas de juntas, estudios, salas de conciertos, espacios comerciales y otros recintos.</p><a class="editorial-link" href="arquitectonica.html">Diseñar un mejor espacio <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
-<details><summary>Pruebas y formación especializada <span class="fa fa-plus" aria-hidden="true"></span></summary><p>Pruebas especiales, ensayos de aptitud y capacitación para quienes trabajan con el sonido y su medición.</p><a class="editorial-link" href="pruebas.html">Consultar pruebas <span class="fa fa-arrow-right" aria-hidden="true"></span></a><br><a class="editorial-link" href="capacitacion.html">Consultar capacitación <span class="fa fa-arrow-right" aria-hidden="true"></span></a></details>
-</div>
-</div>
+<section class="services-section section-space" id="especialidades" data-carousel>
+ <div class="container"><div class="section-heading" data-reveal><h2>Ingeniería para<br>cada desafío acústico.</h2><p>Explore nuestros servicios de medición, evaluación y diseño.</p></div>
+ <div class="carousel-controls" hidden><button type="button" data-prev aria-label="Servicios anteriores" aria-controls="services-track"><span class="fa fa-arrow-left" aria-hidden="true"></span></button><button type="button" data-next aria-label="Siguientes servicios" aria-controls="services-track"><span class="fa fa-arrow-right" aria-hidden="true"></span></button><span class="carousel-status" aria-live="polite"></span></div></div>
+ <div class="carousel-track services-track" id="services-track" tabindex="0" role="region" aria-label="Servicios de Spectrum, use las flechas para explorar">{{ collection.services }}</div>
 </section>
-<section class="premium-products" id="instrumentacion">
-<div class="auto-container">
-<div class="premium-section-heading"><h2>Herramientas de precisión.<br>Soluciones de aislamiento.</h2><p>Instrumentos, software y soluciones de aislamiento para necesidades acústicas concretas.</p></div>
-<div class="product-showcase">
-<a class="premium-product" href="cirrus.html"><img src="images/resource/service-02.jpg" alt="Instrumento de medición Cirrus en su estuche" loading="lazy" width="570" height="445"><h3>Cirrus Research <span class="fa fa-arrow-right" aria-hidden="true"></span></h3><p>Instrumentación profesional para la medición acústica.</p></a>
-<a class="premium-product" href="sound.html"><img src="images/main-slider/image-4.jpg" alt="Modelación de ruido en SoundPLAN" loading="lazy" width="570" height="445"><h3>SoundPLAN <span class="fa fa-arrow-right" aria-hidden="true"></span></h3><p>Software especializado para analizar y modelar el sonido.</p></a>
-<a class="premium-product" href="cabinas.html"><img src="images/gallery/cab02.jpg" alt="Cabina acústica con puerta y ventana de inspección" loading="lazy" width="570" height="445"><h3>Cabinas acústicas <span class="fa fa-arrow-right" aria-hidden="true"></span></h3><p>Soluciones de aislamiento y acondicionamiento acústico.</p></a>
-</div>
-<div class="isolation-links"><a href="cortinas.html"><img src="images/gallery/CR1.jpg" alt="Cortinas acústicas de Spectrum" loading="lazy"><span>Cortinas acústicas<small>Control acústico flexible</small></span><span class="fa fa-arrow-right" aria-hidden="true"></span></a><a href="puertas.html"><img src="images/gallery/CR17.jpg" alt="Puertas acústicas de Spectrum" loading="lazy"><span>Puertas acústicas<small>Aislamiento para accesos</small></span><span class="fa fa-arrow-right" aria-hidden="true"></span></a></div>
-</div>
+<section class="container process-section-new section-space" aria-labelledby="process-title">
+ <div class="section-heading" data-reveal><h2 id="process-title">Una visión completa.<br>Desde la primera medición.</h2><p>Un recorrido general para orientar su proyecto. Las etapas se ajustan al alcance de cada servicio.</p></div>
+ <ol class="process-path"><li><h3>Identificación de la necesidad</h3><p>Comprender el entorno y el objetivo del proyecto.</p></li><li><h3>Medición y levantamiento</h3><p>Recopilar la información acústica necesaria.</p></li><li><h3>Análisis acústico</h3><p>Interpretar el comportamiento del ruido y las vibraciones.</p></li><li><h3>Diseño de la solución</h3><p>Definir alternativas acordes con el diagnóstico.</p></li><li><h3>Implementación o recomendaciones</h3><p>Orientar las acciones según el alcance contratado.</p></li><li><h3>Verificación de resultados</h3><p>Evaluar el desempeño cuando corresponda al servicio.</p></li></ol>
 </section>
-<section class="premium-values auto-container">
-<h2>Nuestra forma de hacer ingeniería.</h2>
-<div class="values-row"><div><h3>Rigor en el diagnóstico.</h3><p>Partimos de la medición y del análisis de las condiciones de cada proyecto.</p></div><div><h3>Soluciones con contexto.</h3><p>Relacionamos acústica, entorno y uso del espacio para plantear la solución.</p></div><div><h3>Experiencia aplicada.</h3><p>Más de 36 años de experiencia al servicio de proyectos industriales, corporativos y arquitectónicos.</p></div></div>
+<section class="sectors-section section-space" data-carousel>
+ <div class="container"><div class="section-heading" data-reveal><h2>Distintos entornos.<br>El mismo rigor.</h2><p>Acústica aplicada a la operación industrial, el trabajo y la arquitectura.</p></div><div class="carousel-controls" hidden><button type="button" data-prev aria-label="Sectores anteriores" aria-controls="sectors-track"><span class="fa fa-arrow-left" aria-hidden="true"></span></button><button type="button" data-next aria-label="Siguientes sectores" aria-controls="sectors-track"><span class="fa fa-arrow-right" aria-hidden="true"></span></button><span class="carousel-status" aria-live="polite"></span></div></div>
+ <div class="carousel-track sectors-track" id="sectors-track" tabindex="0" role="region" aria-label="Sectores y aplicaciones">{{ collection.industries }}</div>
 </section>
-<section class="industrial-story"><img src="images/gallery/NOM81-01.jpg" alt="Medición de ruido en campo" loading="lazy"><div class="industrial-story-copy"><h2>Medir es el principio.<br>Entenderlo cambia todo.</h2><p>Una medición describe lo que sucede. El análisis permite identificar el problema y orientar el diseño de la solución. En Spectrum integramos ambos para abordar el ruido y las vibraciones en cada entorno.</p><a class="glass-button" href="laboratorio.html">Conocer el laboratorio <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div></section>
-<section class="spectrum-catalog" id="soluciones" data-catalog aria-label="Catálogo de soluciones">
-<div class="auto-container">
-<details class="catalog-disclosure"><summary>Todos nuestros servicios y productos</summary>
-<div class="catalog-controls" hidden><label for="solution-search">Buscar una solución<input id="solution-search" type="search" placeholder="Ruido, laboratorio, cabinas…" autocomplete="off"></label><label for="solution-category">Categoría<select id="solution-category"><option value="all">Todas las soluciones</option><option value="servicio">Servicios</option><option value="producto">Productos</option></select></label></div>
-<p class="catalog-count" role="status" aria-live="polite"></p>
-<div class="catalog-grid">
-{{> partials/catalog.html}}
-</div>
-<div class="catalog-empty" hidden><h3>No encontramos esa solución</h3><p>Pruebe con otro término o consulte todas las opciones.</p><button type="button" data-reset>Restablecer búsqueda</button></div>
-</details>
-</div>
+<section class="container technology-section section-space" id="instrumentacion">
+ <div class="section-heading" data-reveal><h2>Tecnología que permite<br>ver, medir y controlar.</h2><p>Instrumentos, software y productos de aislamiento para necesidades acústicas concretas.</p></div>
+ <div class="technology-grid">{{ collection.products }}</div>
 </section>
-<section class="spectrum-feature"><div class="auto-container feature-grid"><img src="images/resource/ENSAYO_DE_APTITUD_2026.jpg" alt="Programa de ensayos de aptitud 2026" loading="lazy"><div><h2>Ensayos de aptitud.<br>Programa 2026.</h2><p>Consulte el programa y las fechas disponibles para participar.</p><a class="spectrum-cta" href="ensayos.html">Consultar el programa <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div></div></section>
-<section class="spectrum-clients"><div class="auto-container"><h2>Algunos de nuestros clientes</h2><div class="client-grid">
-{{> partials/clients.html}}
-</div></div></section>
-{{> partials/premium-invitation.html}}
+<section class="principles-section section-space"><div class="container"><h2 data-reveal>La confianza se construye<br>con criterio técnico.</h2><div class="principles-grid"><article><h3>Precisión</h3><p>Mediciones y análisis como punto de partida para comprender cada condición acústica.</p></article><article><h3>Experiencia</h3><p>Conocimiento aplicado a los retos de la industria y el diseño de espacios.</p></article><article><h3>Responsabilidad</h3><p>Soluciones planteadas de acuerdo con las necesidades y el alcance de cada proyecto.</p></article></div><a class="text-link" href="laboratorio.html">Consultar pruebas y alcances del laboratorio <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div></section>
+{{ collection.cases }}
+<section class="clients-section section-space" data-carousel aria-labelledby="clients-title"><div class="container"><h2 id="clients-title">Experiencia compartida<br>con nuestros clientes.</h2><p>Algunas de las organizaciones presentes en la trayectoria de Spectrum.</p><div class="carousel-controls" hidden><button type="button" data-prev aria-label="Clientes anteriores" aria-controls="clients-track"><span class="fa fa-arrow-left" aria-hidden="true"></span></button><button type="button" data-next aria-label="Siguientes clientes" aria-controls="clients-track"><span class="fa fa-arrow-right" aria-hidden="true"></span></button><span class="carousel-status" aria-live="polite"></span></div></div><ul class="client-wall carousel-track" id="clients-track" tabindex="0" aria-label="Logotipos de clientes">{{ collection.clients }}</ul></section>
+<section class="container directory-section" id="soluciones" data-catalog><details class="catalog-disclosure"><summary>Directorio completo de servicios y productos</summary><div class="catalog-controls" hidden><label for="solution-search">Buscar una solución<input id="solution-search" type="search" placeholder="Ruido, laboratorio, cabinas…" autocomplete="off"></label><label for="solution-category">Categoría<select id="solution-category"><option value="all">Todas las soluciones</option><option value="servicio">Servicios</option><option value="producto">Productos</option></select></label></div><p class="catalog-count" role="status" aria-live="polite"></p><div class="catalog-grid">{{ collection.catalog }}</div><div class="catalog-empty" hidden><h3>No encontramos esa solución</h3><p>Pruebe otro término o consulte todas las opciones.</p><button class="button" type="button" data-reset>Restablecer búsqueda</button></div></details></section>
+<section class="contact-invitation section-space" id="consulta"><div class="container"><p class="section-label">Su próximo proyecto</p><h2>Hablemos de lo<br>que necesita resolver.</h2><div class="invitation-contact"><a class="button" href="contact.html#consulta">Solicitar asesoría <span class="fa fa-arrow-right" aria-hidden="true"></span></a><a href="tel:{{ site.phoneHref }}">{{ site.phoneDisplay }}</a></div><p>Apaseo El Alto 66, San Bartolo Atepehuacan, Ciudad de México.</p></div></section>
 </main>
 {{> partials/footers/main.html}}
 {{> partials/widgets/whatsapp.html}}
+<div class="brand-intro" hidden aria-hidden="true"><img src="images/IAS_logo.png" width="150" height="84" alt=""><span class="intro-signal"></span></div>
 </body>
 </html>

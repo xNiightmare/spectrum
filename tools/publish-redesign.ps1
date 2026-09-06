@@ -8,7 +8,7 @@ if ($remoteDirectory -ne '/www.acusticaspectrum.com/web/content') { throw 'Unexp
 $revisionId = (& git -C $projectRoot rev-parse --verify $Revision).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Invalid revision.' }
 $changes = @(& git -C $projectRoot -c core.quotepath=false diff-tree --no-commit-id --name-only -r --diff-filter=ACM $revisionId)
-$uploads = @($changes | Where-Object { $_ -match '^(css/|js/|fonts/|images/|contacto/|ensayo/contacto/|[^/]+\.html$)' -and (Test-Path -LiteralPath (Join-Path $projectRoot $_) -PathType Leaf) } | Sort-Object @{Expression={if ($_ -eq 'index.html') {2} elseif ($_ -match '\.html$') {1} else {0}}}, @{Expression={$_}})
+$uploads = @($changes | Where-Object { $_ -match '^(css/|js/|fonts/|images/|contacto/|ensayo/contacto/|[^/]+\.html$|\.htaccess$|robots\.txt$|sitemap\.xml$)' -and (Test-Path -LiteralPath (Join-Path $projectRoot $_) -PathType Leaf) } | Sort-Object @{Expression={if ($_ -eq 'index.html') {2} elseif ($_ -match '\.html$') {1} else {0}}}, @{Expression={$_}})
 if ($uploads.Count -eq 0) { throw 'No public changes in revision.' }
 $backupRoot = Join-Path $projectRoot ('source-assets/remote-backups/release-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
@@ -45,9 +45,9 @@ try {
     }
     foreach ($relative in @('index.html','contact.html','laboratorio.html')) {
         $response = Invoke-WebRequest ('https://www.acusticaspectrum.com/' + $relative + '?release=' + $revisionId) -TimeoutSec 30
-        if ($response.StatusCode -ne 200 -or !$response.Content.Contains('spectrum.css?v=20260906f1')) { throw "HTTP verification failed: $relative" }
+        if ($response.StatusCode -ne 200 -or !$response.Content.Contains('design.css?v=20260906t1')) { throw "HTTP verification failed: $relative" }
         if ($relative -eq 'contact.html' -and !$response.Content.Contains('maps/embed?pb=')) { throw 'Map missing remotely.' }
-        if ($relative -eq 'index.html' -and !$response.Content.Contains('industrial-home')) { throw 'New home missing remotely.' }
+        if ($relative -eq 'index.html' -and !$response.Content.Contains('modern-home')) { throw 'New home missing remotely.' }
     }
 } catch {
     $failure = $_

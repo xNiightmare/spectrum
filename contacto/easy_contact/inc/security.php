@@ -1,10 +1,12 @@
 <?php
 
-/* Shared security bootstrap for both public contact forms. */
+/* Shared security bootstrap for both public contact forms. PHP 7.4+ required. */
+ini_set('display_errors', '0');
+if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', array('GET','POST'), true)) { http_response_code(405); header('Allow: GET, POST'); exit('Método no permitido.'); }
 
 $easyContactIsHttps =
 	(!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off') ||
-	(isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
+	(getenv('CONTACT_TRUST_PROXY') === '1' && isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
 
 ini_set('session.use_strict_mode', '1');
 ini_set('session.cookie_httponly', '1');
@@ -41,20 +43,7 @@ if (!headers_sent() && session_id() !== '' && !ini_get('session.cookie_samesite'
 
 function easyContactGenerateToken()
 {
-	if (function_exists('random_bytes')) {
-		try {
-			return bin2hex(random_bytes(32));
-		} catch (Exception $exception) {
-			/* Fall through for older or restricted PHP installations. */
-		}
-	}
-	if (function_exists('openssl_random_pseudo_bytes')) {
-		$bytes = openssl_random_pseudo_bytes(32);
-		if ($bytes !== false) {
-			return bin2hex($bytes);
-		}
-	}
-	return hash('sha256', uniqid(mt_rand(), true));
+	return bin2hex(random_bytes(32));
 }
 
 function easyContactHashEquals($known, $provided)

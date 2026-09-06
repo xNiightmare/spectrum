@@ -1,8 +1,9 @@
-<footer class="spectrum-footer">
-  <div class="auto-container footer-grid">
-    <div><a class="footer-brand" href="index.html">Acústica Spectrum</a><p>Ingeniería acústica, ruido y vibraciones.<br>Somos una empresa mexicana con más de 36 años de experiencia.</p></div>
-    <nav aria-label="Enlaces del pie"><a href="index.html#soluciones">Servicios y productos</a><a href="historia.html">Nuestra historia</a><a href="simposio2025.html">Simposio 2025</a></nav>
-    <div><a href="tel:{{ site.phoneHref }}">{{ site.phoneDisplay }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="contact.html">Contacto <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div>
-  </div>
-  <div class="auto-container footer-bottom-row"><span>Ingeniería Acústica Spectrum S.A. de C.V.</span><a href="aviso.html">Aviso de privacidad</a></div>
+<footer class="site-footer">
+<div class="container footer-top">
+  <div class="footer-identity"><a class="footer-logo" href="index.html"><img src="images/IAS_logo.png" alt="Ingeniería Acústica Spectrum" width="150" height="84"></a><p>Ingeniería acústica, ruido y vibraciones.<br>Precisión técnica al servicio de su proyecto.</p><a href="tel:{{ site.phoneHref }}">{{ site.phoneDisplay }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+  <div><h2>Servicios</h2>{{ collection.serviceLinks }}</div>
+  <div><h2>Productos</h2>{{ collection.productLinks }}</div>
+  <div><h2>Spectrum</h2><a href="historia.html">Nosotros</a><a href="index.html#experiencia">Experiencia</a><a href="contact.html">Contacto y ubicación</a><a href="aviso.html">Aviso de privacidad</a><a href="#arriba" class="back-top">Volver arriba <span class="fa fa-arrow-up" aria-hidden="true"></span></a></div>
+</div>
+<div class="container footer-bottom"><p>© <span data-year>{{ site.year }}</span> Ingeniería Acústica Spectrum S.A. de C.V.</p><p>Ciudad de México</p></div>
 </footer>

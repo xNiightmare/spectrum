@@ -14,6 +14,8 @@ const siteData = JSON.parse(
 const pageData = JSON.parse(
   fs.readFileSync(path.join(sourceRoot, "data", "pages.json"), "utf8")
 );
+const {escape,renderers}=require('./render-catalog');
+siteData.year = new Date().getFullYear();
 const args = new Set(process.argv.slice(2));
 const writeRoot = args.has("--write-root");
 const checkOnly = args.has("--check");
@@ -25,9 +27,11 @@ function sha256(content) {
 }
 
 function render(template, page, stack = []) {
+  template = template.replace(/\{\{\s*collection\.([A-Za-z]+)\s*\}\}/g, (_,key) => { if (!renderers[key]) throw Error('Unknown collection'); return renderers[key](); });
   const withPartials = template.replace(
     /\{\{>\s*([^}]+?)\s*\}\}/g,
     (_, partialPath) => {
+    if (partialPath.trim().startsWith('partials/scripts/') || partialPath.trim()==='partials/widgets/contact-sidebar.html') return '';
     const normalized = partialPath.trim().replaceAll("/", path.sep);
     const absolutePath = path.join(sourceRoot, normalized);
     if (!absolutePath.startsWith(sourceRoot + path.sep)) {
@@ -49,11 +53,11 @@ function render(template, page, stack = []) {
       if (!(key in siteData)) {
         throw new Error(`Unknown site data field: ${key}`);
       }
-      return String(siteData[key]);
+      return escape(siteData[key]);
     }
   ).replace(/\{\{\s*page\.([A-Za-z0-9_]+)\s*\}\}/g, (_, key) => {
     if (!(key in page)) throw new Error(`Unknown page data field: ${key}`);
-    return String(page[key]);
+    return escape(page[key]);
   });
 }
 
@@ -72,7 +76,20 @@ let built = 0;
 for (const [file, metadata] of Object.entries(manifest.pages)) {
   const template = fs.readFileSync(path.join(pagesRoot, file), "utf8");
   if (!pageData[file]) throw new Error(`Missing page metadata: ${file}`);
-  const output = render(template, pageData[file]);
+  let output = render(template, pageData[file]);
+  if (!output.includes('<main')) {
+    output = output.replace('<!-- Main Header-->', '<!-- Main Header-->');
+    const headerEnd=output.indexOf('</header>')+9;
+    const footerStart=output.indexOf('<footer');
+    if(headerEnd>8&&footerStart>headerEnd)output=output.slice(0,headerEnd)+'<main id="contenido" tabindex="-1">'+output.slice(headerEnd,footerStart)+'</main>'+output.slice(footerStart);
+  }
+  output=output.replace(/<img\b[^>]*>/g,tag=>{if(!/loading=|fetchpriority=|IAS_logo/.test(tag))tag=tag.replace('<img','<img loading="lazy" decoding="async"');return tag;});
+  if(!output.includes('<h1')) output=output.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/,'<h1$1>$2</h1>');
+  output=output.replace(/<a([^>]*data-fancybox[^>]*)>/g, '<a$1 aria-label="Ampliar fotografía">');
+  if(file==='index.html'||file==='contact.html'){
+    output=output.replace(/<link href="css\/(?:bootstrap|style|responsive|spectrum|premium)\.css[^"]*" rel="stylesheet">\s*/g,'');
+  }
+
   const actualHash = sha256(output);
 
   if (actualHash !== metadata.originalSha256) {

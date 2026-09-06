@@ -68,7 +68,7 @@ for (const page of pages) {
     owners.push(page);
     titleOwners.set(title, owners);
   }
-  if (!/<html\b[^>]*\blang=["']es["']/i.test(activeHtml)) {
+  if (!/<html\b[^>]*\blang=["']es(?:-MX)?["']/i.test(activeHtml)) {
     functionalIssues.push({ page, type: "missing-spanish-language" });
   }
   if (!/<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']{40,}["']/i.test(activeHtml)) {

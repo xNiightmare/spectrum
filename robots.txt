@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /contacto/easy_contact/
+Disallow: /ensayo/contacto/easy_contact/
+Disallow: /source-assets/
+Disallow: /reports/
+Disallow: /site-src/
+Disallow: /tools/
+Sitemap: https://www.acusticaspectrum.com/sitemap.xml
