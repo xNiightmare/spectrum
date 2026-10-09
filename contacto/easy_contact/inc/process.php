@@ -134,7 +134,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') 
 				$value = easyContactEscape($easyForm->field[$varName]['value']);
 				$messageDetails .= '<br><h2>' . $label . ':</h2>' . nl2br($value) . '<br>';
 			} elseif (!in_array($fieldType, array('file', 'html'), true) &&
-				!in_array($varName, array('captcha', 'email', 'subject'), true)) {
+				!in_array($varName, array('captcha', 'subject'), true)) {
 				$value = $fieldType === 'checkbox'
 					? implode(', ', $easyForm->field[$varName]['value'])
 					: $easyForm->field[$varName]['value'];
