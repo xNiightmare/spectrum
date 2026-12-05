@@ -471,6 +471,17 @@ img{
 	text-align: center !important;
 }
 
+.site-header,
+#mi-header {
+  transition: transform 0.25s ease;
+}
+
+.site-header.oculto,
+#mi-header.oculto {
+  transform: translateY(calc(-100% - 24px));
+}
+
+
 .main-header{
 	position:relative;
 	z-index:99;
