@@ -1,4 +1,5 @@
 (() => {
+  // Scroll-header release: 2026-12-05
   const header = document.getElementById("arriba") || document.getElementById("mi-header");
   if (!header) return;
 

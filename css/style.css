@@ -481,6 +481,8 @@ img{
   transform: translateY(calc(-100% - 24px));
 }
 
+/* Scroll-header release: 2026-12-05 */
+
 
 .main-header{
 	position:relative;
