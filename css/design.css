@@ -76,3 +76,6 @@
 @media(max-width:767px){.home-hero .experience-strip{bottom:42px}.modern-home .hero-content{padding-bottom:185px}.home-hero .experience-grid{padding-right:25px}.hero-playback{background:#11182770;border-radius:10px;padding:4px 6px}.hero-playback button{background:#11182780}.scene-caption{color:#fff}}
 /* js/hide.js: hide the header while scrolling down. */
 .site-header{transition:transform 250ms ease}.site-header.oculto{transform:translateY(calc(-100% - 48px))}
+/* Legacy template blocks: keep card text inside its box and readable in dark mode. */
+.process-block .inner-box:before{bottom:0}
+@media(prefers-color-scheme:dark){.sec-title .title{color:var(--brand)}.about-section .content-column .inner-column .text,.process-block .inner-box .text,.premium-service .process-block .text{color:var(--text-muted)}.feature-block .inner-box h6{color:var(--text)}.process-block .inner-box:before{background:var(--surface-raised);border-color:var(--line)}.process-block .inner-box .number-box,.process-block .inner-box .number-box:before{background:#2817a8}.theme-btn.btn-style-one,.theme-btn.btn-style-two{background:#2817a8;color:#fcfcff}}
