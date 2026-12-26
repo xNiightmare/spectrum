@@ -1,0 +1,31 @@
+/* Programa de ensayos de aptitud (ensayos.html) */
+.program-section{padding-block:40px 80px}
+.program-section h2{font-size:44px;margin-bottom:32px}
+.program-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface-raised);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;font-size:16px;line-height:1.45}
+.program-table th,.program-table td{padding:22px 14px;border:0 solid var(--line);border-width:0 0 1px 1px;text-align:center;vertical-align:middle;font-weight:400}
+.program-table tr>:first-child:not(.program-test),.program-table thead th:first-child{border-left:0}
+.program-table tbody tr:last-child>*,.program-table .program-last{border-bottom-width:0}
+.program-table thead th{background:#2817a8;color:#fcfcff;border-color:#ffffff30;font-weight:500;padding-block:14px}
+.program-table .program-branch{font-weight:600;color:var(--brand);background:var(--surface-alt)}
+.program-table .program-test{text-align:left;width:27%}
+.program-test strong{display:block;font-weight:600}
+.program-test span{color:var(--text-muted);font-size:15px}
+.program-date,.program-key{white-space:nowrap;font-variant-numeric:tabular-nums}
+.program-table .program-deadline{width:14%}
+.program-deadline-mobile{display:none}
+.program-note{margin:18px 0 0;font-size:14px;color:var(--text-muted)}
+@media(max-width:1100px){
+ .program-section h2{font-size:34px}
+ .program-table,.program-table tbody,.program-table tr,.program-table th,.program-table td{display:block;width:auto}
+ .program-table{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+ .program-table thead,.program-table .program-deadline{display:none}
+ .program-table tr{margin-bottom:24px}
+ .program-table .program-branch{background:none;border:0;padding:12px 0;text-align:left;font-size:20px}
+ .program-table .program-test,.program-table td{background:var(--surface-raised);border-width:0 1px 1px;padding:14px 18px}
+ .program-table .program-test{width:auto;border-top-width:1px;border-radius:var(--radius) var(--radius) 0 0}
+ .program-table td{display:flex;justify-content:space-between;gap:16px}
+ .program-table td:before{content:attr(data-label);color:var(--text-muted)}
+ .program-table tbody tr .program-key{border-bottom-width:1px;border-radius:0 0 var(--radius) var(--radius);font-weight:500}
+ .program-table tbody tr:last-child>*{border-bottom-width:1px}
+ .program-deadline-mobile{display:block;padding:16px 18px;background:var(--surface-alt);border-radius:var(--radius);margin-bottom:16px}
+}

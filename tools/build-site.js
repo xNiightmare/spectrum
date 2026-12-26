@@ -27,11 +27,10 @@ function sha256(content) {
 }
 
 function render(template, page, stack = []) {
-  template = template.replace(/\{\{\s*collection\.([A-Za-z]+)\s*\}\}/g, (_,key) => { if (!renderers[key]) throw Error('Unknown collection'); return renderers[key](); });
+  template = template.replace(/\{\{\s*collection\.([A-Za-z0-9]+)\s*\}\}/g, (_,key) => { if (!renderers[key]) throw Error('Unknown collection'); return renderers[key](); });
   const withPartials = template.replace(
     /\{\{>\s*([^}]+?)\s*\}\}/g,
     (_, partialPath) => {
-    if (partialPath.trim().startsWith('partials/scripts/') || partialPath.trim()==='partials/widgets/contact-sidebar.html') return '';
     const normalized = partialPath.trim().replaceAll("/", path.sep);
     const absolutePath = path.join(sourceRoot, normalized);
     if (!absolutePath.startsWith(sourceRoot + path.sep)) {

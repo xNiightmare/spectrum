@@ -19,7 +19,7 @@ function Remote-Url([string]$relative) {
     return 'ftp://' + $settings.host + '/%2F' + $remoteDirectory.TrimStart('/') + '/' + (($relative.Split('/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/')
 }
 function Transfer([string]$relative, [string]$local, [bool]$upload) {
-    $options = @('--config', '-', '--silent', '--show-error', '--connect-timeout', '20', '--max-time', '90', '--url', (Remote-Url $relative))
+    $options = @('--config', '-', '--silent', '--show-error', '--connect-timeout', '20', '--max-time', '90', '--retry', '5', '--retry-delay', '5', '--url', (Remote-Url $relative))
     if ($upload) { $options += @('--ftp-create-dirs', '--upload-file', $local) } else { $options += @('--output', $local) }
     $auth | & curl.exe @options
     return $LASTEXITCODE
@@ -50,8 +50,8 @@ try {
         Write-Output "Published and verified: $relative"
     }
     foreach ($relative in @('index.html','contact.html','laboratorio.html')) {
-        $response = Invoke-WebRequest ('https://www.acusticaspectrum.com/' + $relative + '?release=' + $revisionId) -TimeoutSec 30
-        if ($response.StatusCode -ne 200 -or !$response.Content.Contains('design.css?v=20260906t2')) { throw "HTTP verification failed: $relative" }
+        $response = Invoke-WebRequest ('https://www.acusticaspectrum.com/' + $relative + '?release=' + $revisionId) -TimeoutSec 30 -UseBasicParsing
+        if ($response.StatusCode -ne 200 -or !$response.Content.Contains('design.css?v=20261226')) { throw "HTTP verification failed: $relative" }
         if ($relative -eq 'contact.html' -and !$response.Content.Contains('maps/embed?pb=')) { throw 'Map missing remotely.' }
         if ($relative -eq 'index.html' -and !$response.Content.Contains('modern-home')) { throw 'New home missing remotely.' }
     }
