@@ -1,0 +1,44 @@
+/* Páginas de productos: sound, cirrus, cortinas, cabinas y puertas */
+.product-section{padding-block:80px}
+.product-section+.product-section{padding-top:0}
+.product-block{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.product-figure{margin:0}
+.product-figure img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:var(--radius)}
+.product-figure.is-contain img{aspect-ratio:4/3;object-fit:contain}
+.product-block.is-text{display:block}
+.premium-service .product-section h2{font-size:42px;font-weight:500;color:var(--text);margin-bottom:24px}
+.product-section p{font-size:17px;line-height:1.7;color:var(--text-muted);max-width:68ch}
+.product-section p b{color:var(--text);font-weight:600}
+.product-list{columns:2;column-gap:48px;list-style:none;margin:0 0 28px;padding:0;color:var(--text-muted);font-size:16px;line-height:1.5}
+.product-list li{position:relative;break-inside:avoid;padding:10px 0 10px 22px;list-style:none}
+.product-list li:before{content:"";position:absolute;left:0;top:19px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.product-details{margin-top:48px;padding:36px 40px;border-radius:var(--radius);background:var(--surface-alt)}
+.product-details h3{font-size:22px;margin-bottom:16px}
+.product-details .product-list{margin-bottom:0}
+.product-details .product-list+h3{margin-top:32px}
+.product-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.product-cards li{list-style:none;padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-raised)}
+.product-cards h3{font-size:22px;line-height:1.25;color:var(--text)}
+.product-cards p{font-size:16px;margin:16px 0 0}
+.product-cards .text-link{margin-top:16px;font-size:15px}
+.product-cta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:40px;border-radius:var(--radius);background:var(--surface-alt)}
+.premium-service .product-cta h2{font-size:32px;margin:0}
+.product-section .carousel{position:relative}
+.product-section .carousel-control{position:absolute}
+.product-section .carousel-inner{border-radius:var(--radius);padding-bottom:0}
+/* Galería: la foto completa abre la vista ampliada. */
+.product-section .case-block .image{position:relative}
+.product-section .case-block .overlay-box{position:absolute;inset:0;padding:0;background:none;backdrop-filter:none;opacity:1;transform:none;visibility:visible}
+.product-section .case-block .search-icon{position:absolute;inset:0;display:block;width:auto;height:auto;margin:0;background:none;transform:none}
+.product-section .case-block .search-icon .icon{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#2817a8;color:#fcfcff;font-size:16px;line-height:1}
+.product-section .case-block .arrow,.product-section .case-block .content{display:none}
+.product-section .case-block .search-icon:focus-visible{outline-offset:-5px!important}
+@media(max-width:900px){
+ .product-section{padding-block:56px}
+ .product-block{grid-template-columns:1fr;gap:28px}
+ .premium-service .product-section h2{font-size:32px}
+}
+@media(max-width:600px){
+ .product-list{columns:1}
+ .product-details,.product-cta{padding:26px 22px}
+}
