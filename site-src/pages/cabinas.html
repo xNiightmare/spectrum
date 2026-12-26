@@ -2,65 +2,34 @@
 <html lang="es">
 <head>
 {{> partials/head.html}}
+<link href="css/product.css" rel="stylesheet">
 </head>
 <body class="premium-service">
 	{{> partials/widgets/whatsapp.html}}
 <div class="page-wrapper">
- 	<!-- Main Header-->
-{{> partials/headers/main.html}}
-    <!-- End Main Header -->
+	{{> partials/headers/main.html}}
 	{{> partials/premium-service-hero.html}}
-   <!--Sidebar Page Container-->
-   <div class="sidebar-page-container">
-       <div class="auto-container">
-           <div class="row clearfix">
-               <!-- Sidebar Side -->
-               <div class="sidebar-side left-sidebar col-lg-4 col-md-12 col-sm-12">
-                   <aside class="sidebar sticky-top">
-                      <!-- Services -->
-                      <div class="sidebar-widget">
-                        <ul class="service-list">
-                            <li><a href="sound.html"><span class="arrow fa fa-angle-double-right"></span> SoundPLAN</a></li>
-                            <li><a href="cirrus.html"><span class="arrow fa fa-angle-double-right"></span> Cirrus Research plc</a></li>
-                            <li><a href="cortinas.html"><span class="arrow fa fa-angle-double-right"></span> Cortinas Acústicas</a></li>
-                            <li class="current"><a href="cabinas.html"><span class="arrow fa fa-angle-double-right"></span> Cabinas Acústicas</a></li>
-                        </ul>
-                    </div>
-                       <div class="sidebar-widget contact-widget">
-                           <div class="widget-content" style="background-image:url(images/resource/servicesp0092.jpg)">
-                               <div class="border-layer"></div>
-                               <a href="contact.html"target="_blank" rel="noopener noreferrer"><h4>Informes</h4>
-                                <h4> 55 5567 0878</h4></a>
-                           </div>
-                       </div>
-                   </aside>
-               </div>
-               <!-- Content Side -->
-               <div class="content-side right-sidebar col-lg-8 col-md-12 col-sm-12">
-                   <div class="services-detail">
-                       <div class="inner-box">
-                           <h2>Cabinas Sonoamortiguadas / Cabinas de Doblaje</h2>
-                           <div class="image">
-                               <img src="images/resource/service-005.jpg" alt="Cabina acústica 1" />
-                           </div>
-                            <p>Ofrecen un Nivel Sonoro adecuado en su interior, con la finalidad de hacer pruebas de materiales y equipos en su interior, otra de las aplicaciones es para grabación de audio y doblaje. Igualmente fabricamos cabinas y cámaras anecóicas, semianecoicas y reverberantes, de radiodifusión y grabación de audio.
-                                Además somos especialistas en cabinas Audiométricas.
-                            <b><br> ¿Necesita realizar audiometrías a sus trabajadores? Entonces requiere una cabina que le garantice un resultado confiable.</b></p>                 
-           </div>
-       </div>
-   </div>
-<div class="mixitup-gallery">
-<div class="filter-list row clearfix">
+	<section class="product-section">
+		<div class="auto-container">
+			<article class="product-block">
+				<figure class="product-figure"><img src="images/resource/service-005.jpg" alt="Cabina acústica 1" width="700" height="420"></figure>
+				<div>
+					<h2>Cabinas sonoamortiguadas y cabinas de doblaje</h2>
+					<p>Ofrecen un nivel sonoro adecuado en su interior, con la finalidad de hacer pruebas de materiales y equipos en su interior, otra de las aplicaciones es para grabación de audio y doblaje. Igualmente fabricamos cabinas y cámaras anecoicas, semianecoicas y reverberantes, de radiodifusión y grabación de audio. Además somos especialistas en cabinas audiométricas.</p>
+					<p><b>¿Necesita realizar audiometrías a sus trabajadores? Entonces requiere una cabina que le garantice un resultado confiable.</b></p>
+				</div>
+			</article>
+		</div>
+	</section>
+	<section class="product-section">
+		<div class="auto-container">
+			<div class="row clearfix">
 {{ collection.galleryCabinas }}
+			</div>
+		</div>
+	</section>
+	{{> partials/premium-invitation.html}}
+	{{> partials/footers/main.html}}
 </div>
-</div>
-</div>
-    </div>
-</div>
-<!-- Main Footer -->
-{{> partials/premium-invitation.html}}
-{{> partials/footers/main.html}}
-</div>
-<!--End pagewrapper-->
 </body>
 </html>

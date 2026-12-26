@@ -2,115 +2,42 @@
 <html lang="es">
 <head>
 {{> partials/head.html}}
+<link href="css/product.css" rel="stylesheet">
 </head>
 <body class="premium-service">
 	{{> partials/widgets/whatsapp.html}}
 <div class="page-wrapper">
- 	<!-- Main Header-->
-{{> partials/headers/main.html}}
-    <!-- End Main Header -->
+	{{> partials/headers/main.html}}
 	{{> partials/premium-service-hero.html}}
-   <!--Sidebar Page Container-->
-   <div class="sidebar-page-container">
-       <div class="auto-container">
-           <div class="row clearfix">
-               <!-- Sidebar Side -->
-               <div class="sidebar-side left-sidebar col-lg-4 col-md-12 col-sm-12">
-                   <aside class="sidebar sticky-top">
-                       <!-- Services -->
-                       <div class="sidebar-widget">
-                        <ul class="service-list">
-                            <li><a href="sound.html"><span class="arrow fa fa-angle-double-right"></span> Sound Plan</a></li>
-                            <li><a href="cirrus.html"><span class="arrow fa fa-angle-double-right"></span> Cirrus Research</a></li>
-                            <li><a href="cortinas.html"><span class="arrow fa fa-angle-double-right"></span> Cortinas Acústicas</a></li>
-                            <li><a href="cabinas.html"><span class="arrow fa fa-angle-double-right"></span> Cabinas Acústicas</a></li>
-                            <li class="current"><a href="puertas.html"><span class="arrow fa fa-angle-double-right"></span> Puertas Acústicas</a></li>
-                        </ul>
-                    </div>
-                       <div class="">
-                           <div class="widget-content" style="background-image:url(images/resource/servicesp.jpg)">
-                               <div class="border-layer"></div>
-                           </div>
-                       </div>
-                   </aside>
-               </div>
-              <!-- Content Side -->
-              <div class="content-side right-sidebar col-lg-8 col-md-12 col-sm-12">
-                <div class="services-detail">
-                    <div class="inner-box">
-                        <h2>Puertas</h2>
-                        <div class="image">
-                            <img src="images/resource/service-06.jpg" alt="Puerta para aislamiento acústico 1" />
-                        </div>
-                        <p>Los sonómetros son usados para determinar los niveles de ruido que pueden estar siendo emitidos por una actividad específica a una comunidad o en ambientes laborales y permiten determinar la dosis de exposición. Características dependiendo del Modelo (<b><font color=#00c613>Green</font></b>, <b><font color=#e20a39>Red</font></b>, <b><font color=#efda1b>Yellow</font></b>):</p><br>
-        </div>
-    </div>
-</div>
-	<!-- Gallery Section -->
-	<section class="gallery-section">
+	<section class="product-section">
 		<div class="auto-container">
-	<!-- Services Section Two -->
-	<section class="services-section-two margin-top">
-		<div class="auto-container">
-			<div class="">
-				<!-- Sec Title -->
-				<div class="sec-title light centered">
-					<h2>.</h2>
+			<article class="product-block">
+				<figure class="product-figure"><img src="images/resource/service-06.jpg" alt="Puerta para aislamiento acústico 1" width="700" height="420"></figure>
+				<div>
+					<h2>Puertas</h2>
+					<p>Los sonómetros son usados para determinar los niveles de ruido que pueden estar siendo emitidos por una actividad específica a una comunidad o en ambientes laborales y permiten determinar la dosis de exposición. Características dependiendo del Modelo (<b>Green</b>, <b>Red</b>, <b>Yellow</b>):</p>
 				</div>
-			</div>
-			<div class="inner-container">
-				<div class="row clearfix">
-					<!-- Service Block Two -->
-					<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-						<div class="inner-box">
-							<div class="shape-one"></div>
-							<div class="shape-two"></div>
-							<div class="icon-box">
-								<span class="icon fa fa-dot-circle-o"></span>
-							</div>
-							<h5>RT60</h5>
-						</div>
-					</div>
-					<!-- Service Block Two -->
-					<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-						<div class="inner-box">
-							<div class="shape-one"></div>
-							<div class="shape-two"></div>
-							<div class="icon-box">
-								<span class="icon fa fa-dot-circle-o"></span>
-							</div>
-							<h5>Evaluación de acuerdo a ISO 3382:3, E VDI 2569 and DIN 18041</h5>
-						</div>
-					</div>
-				<!-- Service Block Two -->
-				<div class="service-block-two col-lg-4 col-md-6 col-sm-12">
-					<div class="inner-box">
-						<div class="shape-one"></div>
-						<div class="shape-two"></div>
-						<div class="icon-box">
-							<span class="icon fa fa-dot-circle-o"></span>
-						</div>
-						<h5>Índice de inteligibilidad</h5>
-					</div>
-				</div>
-			</div>
+			</article>
 		</div>
-	</div>
-</section>
-            <div class="mixitup-gallery">
-                <div class="filter-list row clearfix">
+	</section>
+	<section class="product-section">
+		<div class="auto-container">
+			<ul class="product-cards">
+				<li><h3>RT60</h3></li>
+				<li><h3>Evaluación de acuerdo a ISO 3382:3, E VDI 2569 and DIN 18041</h3></li>
+				<li><h3>Índice de inteligibilidad</h3></li>
+			</ul>
+		</div>
+	</section>
+	<section class="product-section">
+		<div class="auto-container">
+			<div class="row clearfix">
 {{ collection.galleryPuertas }}
-				</div>
 			</div>
 		</div>
 	</section>
-           </div>
-       </div>
-   </div>
-	<!-- Main Footer -->
-    {{> partials/premium-invitation.html}}
-{{> partials/footers/main.html}}
+	{{> partials/premium-invitation.html}}
+	{{> partials/footers/main.html}}
 </div>
-<!--End pagewrapper-->
 </body>
 </html>
