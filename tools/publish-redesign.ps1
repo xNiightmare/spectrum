@@ -1,5 +1,9 @@
-param([string]$Revision = 'HEAD')
+param([string]$Revision = 'HEAD', [switch]$Sftp)
 $ErrorActionPreference = 'Stop'
+# A UTF-8 BOM piped to curl breaks its config input.
+[Console]::InputEncoding = $OutputEncoding = New-Object Text.UTF8Encoding $false
+# Windows' own curl has no SFTP; Git's does, and it checks the host key in ~/.ssh/known_hosts.
+$curl = if ($Sftp) { Join-Path $env:ProgramFiles 'Git\mingw64\bin\curl.exe' } else { 'curl.exe' }
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $settings = Get-Content (Join-Path $projectRoot '.vscode/sftp.json') -Raw | ConvertFrom-Json
 if ($settings.protocol -ne 'ftp') { throw 'Expected configured FTP host.' }
@@ -16,12 +20,17 @@ function Escape-Curl([string]$value) { return $value.Replace('\', '\\').Replace(
 $auth = 'user = "' + (Escape-Curl ($settings.username + ':' + $settings.password)) + '"'
 function Remote-Url([string]$relative) {
     if ($relative.Contains('..') -or $relative.StartsWith('/')) { throw 'Unsafe path.' }
-    return 'ftp://' + $settings.host + '/%2F' + $remoteDirectory.TrimStart('/') + '/' + (($relative.Split('/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/')
+    return $(if ($Sftp) { 'sftp://' + $settings.host + '/' } else { 'ftp://' + $settings.host + '/%2F' }) + $remoteDirectory.TrimStart('/') + '/' + (($relative.Split('/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/')
 }
 function Transfer([string]$relative, [string]$local, [bool]$upload) {
     $options = @('--config', '-', '--silent', '--show-error', '--connect-timeout', '20', '--max-time', '90', '--retry', '5', '--retry-delay', '5', '--url', (Remote-Url $relative))
     if ($upload) { $options += @('--ftp-create-dirs', '--upload-file', $local) } else { $options += @('--output', $local) }
-    $auth | & curl.exe @options
+    # curl --retry ignores dropped SSH handshakes (2) and refused connections (7).
+    for ($attempt = 1; $attempt -le 6; $attempt++) {
+        $auth | & $curl @options
+        if ($LASTEXITCODE -notin 2, 7) { break }
+        Start-Sleep -Seconds 5
+    }
     return $LASTEXITCODE
 }
 # Back up the entire release before changing the first remote file.
@@ -51,7 +60,7 @@ try {
     }
     foreach ($relative in @('index.html','contact.html','laboratorio.html')) {
         $response = Invoke-WebRequest ('https://www.acusticaspectrum.com/' + $relative + '?release=' + $revisionId) -TimeoutSec 30 -UseBasicParsing
-        if ($response.StatusCode -ne 200 -or !$response.Content.Contains('design.css?v=20261226c')) { throw "HTTP verification failed: $relative" }
+        if ($response.StatusCode -ne 200 -or !$response.Content.Contains('design.css?v=20261231b')) { throw "HTTP verification failed: $relative" }
         if ($relative -eq 'contact.html' -and !$response.Content.Contains('maps/embed?pb=')) { throw 'Map missing remotely.' }
         if ($relative -eq 'index.html' -and !$response.Content.Contains('modern-home')) { throw 'New home missing remotely.' }
     }
