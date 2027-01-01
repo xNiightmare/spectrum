@@ -74,7 +74,7 @@
   const close=document.createElement('button');close.type='button';close.textContent='Cerrar';close.className='photo-close';
   const photo=document.createElement('img');photo.alt='Fotografía técnica ampliada';dialog.append(close,photo);document.body.append(dialog);
   let source=null;close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener('close',()=>{document.body.classList.remove('photo-open');source?.focus();});
-  galleryLinks.forEach(link=>link.addEventListener('click',e=>{const url=new URL(link.href,location.href);if(url.origin!==location.origin||!url.pathname.startsWith('/images/'))return;e.preventDefault();source=link;photo.src=url.href;photo.alt=link.closest('.case-block')?.querySelector('img')?.alt||'Fotografía técnica de Spectrum';dialog.showModal();document.body.classList.add('photo-open');}));
+  galleryLinks.forEach(link=>link.addEventListener('click',e=>{const url=new URL(link.href,location.href);if(url.origin!==location.origin||!url.pathname.startsWith('/images/'))return;e.preventDefault();source=link;photo.src=url.href;photo.alt=(link.closest('.case-block')||link).querySelector('img')?.alt||'Fotografía técnica de Spectrum';dialog.showModal();document.body.classList.add('photo-open');}));
  }
  const formFrame=document.querySelector('.contact-form-frame');
  if(formFrame)addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==formFrame.contentWindow||event.data?.type!=='spectrum-form-height')return;const height=event.data.height;if(Number.isFinite(height)&&height>=100&&height<=4000)formFrame.style.height=Math.ceil(height)+16+'px';});
